@@ -1,0 +1,24 @@
+---
+import { NAV } from '../data/site.mjs';
+const { current } = Astro.props;
+const active = (p: string) => current === p || current.startsWith(p);
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="GKY Citra Garden, ke beranda"><img src="/logo.png" srcset="/logo.png 1x, /logo@2x.png 2x" width="43" height="64" alt="GKY Citra Garden" /></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Menu utama">
+      {NAV.map((n) => <a href={n.path} class={active(n.path) ? 'active' : undefined} aria-current={current === n.path ? 'page' : undefined}>{n.label}</a>)}
+      <a class="btn give" href="/persembahan/">Persembahan</a>
+    </nav>
+  </div>
+</header>
+<script is:inline>
+  (function () {
+    var b = document.querySelector('.menu-toggle'), n = document.getElementById('menu');
+    if (!b || !n) return;
+    function set(open) { n.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Tutup' : 'Menu'; }
+    b.addEventListener('click', function () { set(!n.classList.contains('open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
+  })();
+</script>

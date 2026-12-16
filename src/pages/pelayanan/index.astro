@@ -1,0 +1,54 @@
+---
+// Text taken from the previous gkycitra.com (December 2026). To be checked by the church.
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Jump from '../../components/Jump.astro';
+import { SITE } from '../../data/site.mjs';
+---
+<Base title="Pelayanan" description="Diakonia, Dari Kita Untuk Kita, misi, pekabaran Injil dan pos pelayanan GKY Citra Garden.">
+  <Hero kicker="GKY Citra Garden" title="Pelayanan" lead="Menjadi saluran kasih Tuhan bagi jemaat dan masyarakat." />
+  <Jump items={[['diakonia', 'Diakonia'], ['dkuk', 'Dari Kita Untuk Kita'], ['misi', 'Misi & pekabaran Injil'], ['gerendeng', 'Pos Gerendeng'], ['bangka', 'Pos Bangka']]} />
+
+  <section id="diakonia">
+    <div class="wrap prose">
+      <h2>Diakonia</h2>
+      <p>Pelayanan kasih ke dalam (untuk jemaat) dan ke luar (untuk masyarakat), termasuk bekerja sama dengan lingkungan sekitar, gereja lain dan umat beragama lain.</p>
+      <ul>
+        <li>Mendampingi keluarga yang berduka.</li>
+        <li>Membantu yang kesulitan ekonomi: tunjangan hidup, bantuan pengobatan dan beasiswa secara terbatas.</li>
+        <li>Poliklinik Hidup Baru untuk warga sekitar, setiap Selasa dan Kamis, 08.00 sampai 12.00.</li>
+        <li>Sembako murah, pengasapan nyamuk, donor darah dan pengobatan gratis.</li>
+        <li>Bantuan bagi korban banjir dan bencana alam.</li>
+        <li>Mengunjungi panti asuhan, panti wreda dan panti cacat.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="soft" id="dkuk">
+    <div class="wrap">
+      <h2>Dari Kita Untuk Kita</h2>
+      <p>Katalog makanan dan minuman, barang dan jasa, serta pelayanan umum dari jemaat untuk jemaat. Tanyakan katalog terbaru ke <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+  </section>
+
+  <section id="misi">
+    <div class="wrap">
+      <h2>Misi dan pekabaran Injil</h2>
+      <p>Misi adalah amanat Yesus Kristus (Matius 28:19-20) dan bagian yang tidak terpisahkan dari kehidupan gereja. Kami memiliki dua pos pelayanan, mengutus misionaris ke Kenya, mendukung sekolah teologi dan mahasiswanya, mengadakan pelatihan penginjilan, serta melayani di Papua, Bangka-Belitung dan lembaga pemasyarakatan.</p>
+    </div>
+  </section>
+
+  <section class="soft" id="gerendeng">
+    <div class="wrap">
+      <h2>Pos Gerendeng</h2>
+      <p>GKY Bakal Jemaat Gerendeng, Tangerang. Jadwal ibadah: [JADWAL POS GERENDENG].</p>
+    </div>
+  </section>
+
+  <section id="bangka">
+    <div class="wrap">
+      <h2>Pos Bangka</h2>
+      <p>GKY Pos Pelayanan Pangkalpinang, Bangka. Jadwal ibadah: [JADWAL POS BANGKA].</p>
+    </div>
+  </section>
+</Base>

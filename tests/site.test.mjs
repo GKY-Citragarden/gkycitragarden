@@ -1,0 +1,81 @@
+// Run after a build: `npm test` (builds, then runs these).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { cleanHtml, dateId } from '../src/lib/clean.mjs';
+import { NAV } from '../src/data/site.mjs';
+
+const dist = new URL('../dist/', import.meta.url).pathname;
+const pages = new Map();
+(function walk(dir) {
+  for (const f of readdirSync(dir)) {
+    const p = join(dir, f);
+    if (statSync(p).isDirectory()) walk(p);
+    else if (p.endsWith('.html')) pages.set('/' + relative(dist, p), readFileSync(p, 'utf8'));
+  }
+})(dist);
+const fileFor = (url) => (url.endsWith('/') ? url + 'index.html' : url);
+
+test('internal links and #anchors resolve', () => {
+  const bad = [];
+  for (const [page, html] of pages) {
+    for (const [, href] of html.matchAll(/<a [^>]*href="([^"]+)"/g)) {
+      if (/^(https?:|mailto:|tel:)/.test(href)) continue;
+      const [target, frag] = href.split('#');
+      const targetPage = target ? fileFor(target) : page;
+      const doc = pages.get(targetPage);
+      if (!doc) bad.push(`${page} -> ${href}`);
+      else if (frag && !doc.includes(`id="${frag}"`)) bad.push(`${page} -> ${href} (no such id)`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('each page has a title, one h1 and a main landmark', () => {
+  for (const [page, html] of pages) {
+    if (page === '/404.html') continue;
+    assert.match(html, /<title>[^<]+<\/title>/, page);
+    assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, page);
+    assert.ok(html.includes('<main id="isi">'), page);
+  }
+});
+
+test('every menu target exists', () => {
+  for (const n of NAV) assert.ok(existsSync(join(dist, n.path, 'index.html')), n.path);
+});
+
+test('sitemap lists every page except 404', () => {
+  const sm = readFileSync(join(dist, 'sitemap-0.xml'), 'utf8');
+  for (const n of NAV) assert.ok(sm.includes(`${n.path}</loc>`), n.path);
+  assert.ok(!sm.includes('404'));
+});
+
+test('only the 404 page is noindex', () => {
+  for (const [page, html] of pages) assert.equal(/name="robots" content="noindex"/.test(html), page === '/404.html', page);
+});
+
+test('cleanHtml removes scripts, handlers and non-http links', () => {
+  assert.equal(cleanHtml('<p onclick="x()">Hi</p><script>alert(1)</script><img src=x onerror=y>'), '<p>Hi</p>');
+  assert.ok(cleanHtml('<a href="https://a.example/">a</a>').includes('href="https://a.example/"'));
+  assert.ok(!cleanHtml('<a href="javascript:alert(1)">a</a>').includes('javascript'));
+  assert.equal(cleanHtml('1 < 2 & 3'), '1 &lt; 2 &amp; 3');
+});
+
+test('dateId formats Indonesian dates', () => {
+  assert.equal(dateId('2026-12-13'), '13 Desember 2026');
+  assert.equal(dateId(null), '');
+});
+
+test('every page is mobile-ready: viewport, menu button and a menu it controls', () => {
+  for (const [page, html] of pages) {
+    assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1"/, page);
+    assert.match(html, /class="menu-toggle"[^>]*aria-controls="menu"/, page);
+    assert.ok(html.includes('id="menu"'), page);
+    assert.doesNotMatch(html, /user-scalable=no|maximum-scale/, page);
+  }
+});
+
+test('every page has the church photo banner', () => {
+  for (const [page, html] of pages) assert.match(html, /class="hero hero-photo"[^>]*hero-gereja\.jpg/, page);
+});

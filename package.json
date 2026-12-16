@@ -1,0 +1,22 @@
+{
+  "name": "gkycitra-website",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:live": "GKY_LIVE=1 astro build",
+    "build:release": "GKY_LIVE=1 astro build && node scripts/check-placeholders.mjs --fail",
+    "preview": "astro preview",
+    "checklist": "node scripts/check-placeholders.mjs --md",
+    "test": "astro build && node --test tests/"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "astro": "7.5.1",
+    "sanitize-html": "2.18.2"
+  }
+}

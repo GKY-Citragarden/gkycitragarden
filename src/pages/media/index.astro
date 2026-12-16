@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Jump from '../../components/Jump.astro';
+import { content } from '../../lib/content';
+import { cleanHtml, dateId } from '../../lib/clean.mjs';
+import { SITE } from '../../data/site.mjs';
+
+const { devotional, announcements } = await content;
+---
+<Base title="Media" description="Renungan, khotbah, pengumuman, warta dan Majalah Hikmat GKY Citra Garden.">
+  <Hero kicker="GKY Citra Garden" title="Media" lead="Renungan, khotbah, warta dan kabar jemaat." />
+  <Jump items={[['renungan', 'Renungan'], ['khotbah', 'Khotbah'], ['pengumuman', 'Pengumuman'], ['warta', 'Warta & jadwal'], ['hikmat', 'Majalah Hikmat']]} />
+
+  <section id="renungan">
+    <div class="wrap prose">
+      <h2>Renungan</h2>
+      {devotional ? (
+        <>
+          <h3>{devotional.title}</h3>
+          <p class="muted">{dateId(devotional.reading_date)} · {devotional.passage}</p>
+          {devotional.content && <div set:html={cleanHtml(devotional.content)} />}
+        </>
+      ) : <p>Renungan hari ini belum tersedia.</p>}
+    </div>
+  </section>
+
+  <section class="soft" id="khotbah">
+    <div class="wrap">
+      <h2>Khotbah</h2>
+      <p><a class="btn" href={SITE.youtube.url}>Tonton di YouTube</a></p>
+    </div>
+  </section>
+
+  <section id="pengumuman">
+    <div class="wrap">
+      <h2>Pengumuman</h2>
+      {announcements.length > 0
+        ? announcements.map((a) => <div class="notice" set:html={cleanHtml(a.description)} />)
+        : <p>Belum ada pengumuman.</p>}
+    </div>
+  </section>
+
+  <section class="soft" id="warta">
+    <div class="wrap">
+      <h2>Warta dan jadwal</h2>
+      <p><a class="btn" href="/media/warta/">Buka warta terbaru</a></p>
+    </div>
+  </section>
+
+  <section id="hikmat">
+    <div class="wrap">
+      <h2>Majalah Hikmat</h2>
+      <p>Media komunikasi dan pembinaan jemaat GKY Citra Garden, berisi artikel fokus, pembinaan, apologetika, perjalanan iman, renungan dan resensi buku.</p>
+    </div>
+  </section>
+</Base>

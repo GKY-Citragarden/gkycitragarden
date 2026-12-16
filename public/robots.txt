@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.gkycitra.com/sitemap-index.xml

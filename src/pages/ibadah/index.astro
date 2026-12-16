@@ -1,0 +1,63 @@
+---
+// Text taken from the previous gkycitra.com (December 2026). To be checked by the church.
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Jump from '../../components/Jump.astro';
+import Card from '../../components/Card.astro';
+import { SITE, KEBAKTIAN, DOA } from '../../data/site.mjs';
+---
+<Base title="Ibadah" description="Jadwal kebaktian umum, persekutuan doa, sakramen, musik dan siaran ibadah GKY Citra Garden.">
+  <Hero kicker="GKY Citra Garden" title="Ibadah" lead="Lima kebaktian umum setiap hari Minggu, dan persekutuan doa sepanjang minggu." />
+  <Jump items={[['umum', 'Kebaktian umum'], ['sekolah-minggu', 'Sekolah Minggu'], ['doa', 'Doa'], ['sakramen', 'Sakramen'], ['musik', 'Liturgi & musik'], ['live', 'Live streaming']]} />
+
+  <section id="umum">
+    <div class="wrap">
+      <h2>Kebaktian umum</h2>
+      <div class="grid">
+        {KEBAKTIAN.map((k) => <Card title={`${k.nama} · ${k.jam}`}>{k.keterangan}</Card>)}
+      </div>
+      <p>Kebaktian 1 sampai 4 diadakan di ruang utama lantai 2. Tersedia lift dan ruang khusus untuk jemaat yang membawa anak atau bayi.</p>
+    </div>
+  </section>
+
+  <section class="soft" id="sekolah-minggu">
+    <div class="wrap">
+      <h2>Sekolah Minggu</h2>
+      <p>Sekolah Minggu diadakan pukul [JAM] di [RUANG].</p>
+      <p><a class="link" href="/komunitas/#anak">Komisi Anak</a></p>
+    </div>
+  </section>
+
+  <section id="doa">
+    <div class="wrap">
+      <h2>Persekutuan doa</h2>
+      <div class="grid">
+        {DOA.map((d) => <Card title={d.nama}>{d.keterangan}</Card>)}
+      </div>
+      <p>Bila Anda rindu didoakan, mintalah formulir doa kepada usher pada kebaktian doa atau kebaktian umum, lalu masukkan ke kotak doa. Para rohaniwan akan mendoakannya.</p>
+    </div>
+  </section>
+
+  <section class="soft" id="sakramen">
+    <div class="wrap">
+      <h2>Sakramen dan ibadah khusus</h2>
+      <p>Untuk baptisan anak, baptisan dewasa, sidi dan pemberkatan nikah, lihat <a href="/komunitas/#pembinaan">Pembinaan warga gereja</a>.</p>
+    </div>
+  </section>
+
+  <section id="musik">
+    <div class="wrap">
+      <h2>Liturgi dan musik</h2>
+      <p>Musik dan pujian kami persembahkan untuk memuliakan Tuhan, dengan kerinduan agar jemaat dibangun, dikuatkan dan dihibur.</p>
+      <p>Anda yang diberi talenta dapat bergabung dalam paduan suara (Sanctus 1 dan 2), kelompok vokal, tim ensemble alat musik gesek, atau tim musik, worship leader dan singer di kebaktian. Kami juga membutuhkan pianis.</p>
+    </div>
+  </section>
+
+  <section class="soft" id="live">
+    <div class="wrap">
+      <h2>Live streaming</h2>
+      <p>Ibadah dan khotbah dapat diikuti di kanal YouTube kami.</p>
+      <p><a class="btn" href={SITE.youtube.url}>Buka YouTube</a></p>
+    </div>
+  </section>
+</Base>

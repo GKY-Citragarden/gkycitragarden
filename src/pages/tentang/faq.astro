@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import { SITE } from '../../data/site.mjs';
+
+const groups = [
+  { title: 'Persembahan', soft: false, items: ['Bagaimana cara memberi persembahan?', 'Apakah ada nomor rekening gereja?'] },
+  { title: 'Sakramen dan keanggotaan', soft: true, items: ['Bagaimana mendaftar baptis dan sidi?', 'Bagaimana pindah keanggotaan (atestasi)?'] },
+  { title: 'Pernikahan dan pelayanan', soft: false, items: ['Bagaimana mengurus pemberkatan pernikahan?', 'Bagaimana ikut melayani?'] },
+];
+---
+<Base title="Pertanyaan yang sering diajukan" description="Jawaban untuk pertanyaan umum tentang persembahan, baptis, sidi, atestasi, pernikahan dan pelayanan di GKY Citra Garden.">
+  <Hero kicker="Tentang Kami" title="Pertanyaan yang sering diajukan" lead="Jawaban untuk hal-hal yang paling sering ditanyakan jemaat dan pengunjung." />
+  {groups.map((g, i) => (
+    <section class={g.soft ? 'soft' : undefined}>
+      <div class="wrap">
+        <h2>{g.title}</h2>
+        {g.items.map((q) => <div class="qa"><h3>{q}</h3><p>[JAWABAN]</p></div>)}
+        {i === groups.length - 1 && <p><a class="btn give" href={SITE.whatsapp}>Masih ada pertanyaan? Tanya lewat WhatsApp</a></p>}
+      </div>
+    </section>
+  ))}
+</Base>

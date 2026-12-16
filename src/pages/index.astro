@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Card from '../components/Card.astro';
+import { content } from '../lib/content';
+import { SITE, SUNDAY_TIMES } from '../data/site.mjs';
+import { cleanHtml, dateId } from '../lib/clean.mjs';
+
+const { warta, devotional, announcements, sermons } = await content;
+---
+<Base title="GKY Citra Garden" description="Gereja Kristus Yesus Citra Garden, Jakarta Barat. Jadwal ibadah, warta jemaat, renungan dan pelayanan.">
+  <Hero kicker="Ceritakan, Gemakan, Damai-Nya" title="Mengasihi Gereja-Nya" lead={`Selamat datang di GKY Citra Garden. Ibadah Minggu pukul ${SUNDAY_TIMES} di Citra Garden II, Jakarta Barat.`}>
+    <a class="btn gold" href="/baru-di-sini/">Baru di sini?</a>
+    <a class="btn light" href="/ibadah/">Jadwal ibadah</a>
+  </Hero>
+
+  <section>
+    <div class="wrap">
+      <h2>Minggu ini</h2>
+      <div class="grid">
+        {warta?.pdf_url && <Card title="Warta Jemaat" href={warta.pdf_url} link="Unduh warta (PDF)">Edisi {dateId(warta.date)}</Card>}
+        {devotional && <Card title={`Renungan ${dateId(devotional.reading_date)}`} href="/media/#renungan" link="Baca renungan">{devotional.title}<br /><span class="muted">{devotional.passage}</span></Card>}
+      </div>
+      <p><a class="link" href="/media/warta/">Warta dan jadwal lengkap</a></p>
+    </div>
+  </section>
+
+  {announcements.length > 0 && (
+    <section class="soft">
+      <div class="wrap">
+        <h2>Pengumuman</h2>
+        {announcements.slice(0, 3).map((a) => <div class="notice" set:html={cleanHtml(a.description)} />)}
+      </div>
+    </section>
+  )}
+
+  <section>
+    <div class="wrap">
+      <h2>Khotbah terbaru</h2>
+      {sermons.length > 0 && (
+        <div class="grid">
+          {sermons.map((s) => (
+            <a class="sermon" href={`https://www.youtube.com/watch?v=${s.id}`}>
+              <img class="thumb" src={`https://i.ytimg.com/vi/${s.id}/mqdefault.jpg`} alt="" width="320" height="180" loading="lazy" />
+              <p><strong>{s.title}</strong><br /><span class="muted">{dateId(s.date)}</span></p>
+            </a>
+          ))}
+        </div>
+      )}
+      <p><a class="link" href={SITE.youtube.url}>Semua video di YouTube</a></p>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <h2>Bertumbuh bersama</h2>
+      <div class="grid">
+        <Card title="Komisi" href="/komunitas/" link="Temukan komisi">Anak, Remaja, Pemuda, Pasutri, Wanita dan Kaleb.</Card>
+        <Card title="Pelayanan" href="/pelayanan/" link="Ikut melayani">Diakonia, Dari Kita Untuk Kita, misi dan pos pelayanan.</Card>
+        <Card title="Pertanyaan umum" href="/tentang/faq/" link="Baca FAQ">Baptis, sidi, atestasi, pernikahan dan persembahan.</Card>
+      </div>
+    </div>
+  </section>
+</Base>

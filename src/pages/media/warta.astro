@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Card from '../../components/Card.astro';
+import { content } from '../../lib/content';
+import { dateId } from '../../lib/clean.mjs';
+import { SUNDAY_TIMES } from '../../data/site.mjs';
+
+const { warta } = await content;
+---
+<Base title="Warta & Jadwal" description="Warta jemaat terbaru dan jadwal pelayanan minggu ini di GKY Citra Garden.">
+  <Hero kicker="Media" title="Warta & Jadwal" lead="Kabar jemaat dan jadwal pelayanan minggu ini." />
+  <section>
+    <div class="wrap">
+      <h2>Warta terbaru</h2>
+      {warta?.pdf_url
+        ? <><p>Edisi {dateId(warta.date)}</p><p><a class="btn" href={warta.pdf_url}>Unduh PDF</a></p></>
+        : <p>Warta terbaru akan tersedia di sini.</p>}
+    </div>
+  </section>
+  <section class="soft">
+    <div class="wrap">
+      <h2>Jadwal minggu ini</h2>
+      <div class="grid">
+        <Card title="Kebaktian Umum">Minggu {SUNDAY_TIMES}</Card>
+        <Card title="Sekolah Minggu">Minggu [JAM]</Card>
+        <Card title="Persekutuan Doa">Rabu 19.30 (doa malam)</Card>
+      </div>
+    </div>
+  </section>
+</Base>

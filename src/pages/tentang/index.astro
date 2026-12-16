@@ -1,0 +1,72 @@
+---
+// Text taken from the previous gkycitra.com (December 2026). To be checked by the church.
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Jump from '../../components/Jump.astro';
+import Card from '../../components/Card.astro';
+import iman from '../../data/iman.json';
+import { SITE } from '../../data/site.mjs';
+
+const hambaTuhan = [
+  { title: 'GKY Citra Garden', names: ['Pdt. Yohanes Adrie Hartopo (Gembala Sidang)', 'Pdt. Susanto Mulyadi', 'Pdt. Mathindas K. Wenas', 'GI. Jonathan Rofel Sitorus', 'GI. Tomy Setiawan', 'GI. Lusiana Susanty', 'GI. Meiti Gunawan', 'GI. Mike Dartina Komang', 'GI. Elsha Graciana Putri Suwarno', 'GI. Aldi Darmawan Sie', 'GI. Berna Aditya Banuwati', 'GI. Yohanes Marella', 'GI. Eliazar Levi Musabani'] },
+  { title: 'GKY Bakal Jemaat Gerendeng', names: ['Pdt. Suhartono Kon', 'GI. Novan Daeli', 'GI. Yosafat'] },
+  { title: 'GKY Pos Pangkalpinang', names: ['GI. Vinsu Hermandes', 'GI. Astri Kristiani'] },
+];
+const majelis = ['Rizal Matulatan (Ketua)', 'Husin Hartono (Keuangan)', 'Inderawati Wong (Notulis)', 'Fadlin Fahrudin (Bidang Ibadah)', 'Wawan K. (Bidang Persekutuan)', 'Marianto (Bidang Pembinaan)', 'Su Han (Bidang Pekabaran Injil)', 'Anna Salim (Bidang Pelayanan Sosial)', 'Harjono Hengky (Bidang Sarana dan Prasarana)', 'Mariaty AS (Bendahara)'];
+---
+<Base title="Tentang Kami" description="Visi dan misi, pengakuan iman, sejarah, hamba Tuhan dan majelis GKY Citra Garden.">
+  <Hero kicker="GKY Citra Garden" title="Tentang Kami" lead="Siapa kami, apa yang kami percayai dan siapa yang melayani." />
+  <Jump items={[['visi', 'Visi & misi'], ['iman', 'Pengakuan iman'], ['sejarah', 'Sejarah'], ['pelayan', 'Hamba Tuhan & majelis'], ['sekretariat', 'Sekretariat']]} />
+
+  <section id="visi">
+    <div class="wrap prose">
+      <h2>Visi & misi</h2>
+      <p>{iman.panggilan}</p>
+      <h3>Visi</h3>
+      <p>{iman.visi}</p>
+      <h3>Misi</h3>
+      <p>{iman.misiIntro}</p>
+      <div class="grid">
+        {iman.misi.map((m) => <Card title={m.judul}>{m.isi} {m.wujud}</Card>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="soft" id="iman">
+    <div class="wrap prose">
+      <h2>Dasar & pengakuan iman</h2>
+      {iman.dasar.map((p) => <p>{p}</p>)}
+      <p>{iman.pernyataanIntro}</p>
+      <ol>{iman.pernyataan.map((p) => <li>{p}</li>)}</ol>
+    </div>
+  </section>
+
+  <section id="sejarah">
+    <div class="wrap prose">
+      <h2>Sejarah singkat</h2>
+      <p>GKY Citra Garden berawal dari persekutuan doa rumah tangga pasangan muda jemaat GKJMB yang pindah ke perumahan Citra Garden. Pada 27 November 1994 Departemen Misi membuka Pos PI di Citra Garden dan mengutus GI. Phebe Santoso sebagai gembala pertama. Pembukaan pos dihadiri 58 orang.</p>
+      <p>Pos ini menjadi Pos Gereja GKJMB pada 18 Agustus 1996. Rencana membangun gedung di Citra Garden 2 Blok P mendapat keberatan dari sebagian warga, dan pembangunan dihentikan pada tahun 2000. Jemaat berdoa dan berpuasa 40 hari.</p>
+      <p>Pada 26 November 2000 pos ini didewasakan menjadi Gereja Wilayah Citra Garden. Tuhan kemudian memberikan tempat yang lebih luas di Blok O9 No. 1. Tiang pancang pertama diletakkan pada 3 Agustus 2003, dan gedung didedikasikan pada 29 Mei 2005.</p>
+      <p>Pada 1 Oktober 2022 Pdt. Joni Sugicahyono diutus untuk menggembalakan GKY Citra Garden.</p>
+    </div>
+  </section>
+
+  <section class="soft" id="pelayan">
+    <div class="wrap prose">
+      <h2>Hamba Tuhan</h2>
+      <div class="grid">
+        {hambaTuhan.map((g) => <div><h3>{g.title}</h3><ul>{g.names.map((n) => <li>{n}</li>)}</ul></div>)}
+      </div>
+      <h3>Majelis (Penatua)</h3>
+      <ul>{majelis.map((n) => <li>{n}</li>)}</ul>
+    </div>
+  </section>
+
+  <section id="sekretariat">
+    <div class="wrap">
+      <h2>Sekretariat</h2>
+      <p>{SITE.address}<br />Telepon {SITE.phone}<br /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      <p><a class="link" href="/tentang/faq/">Pertanyaan yang sering diajukan</a></p>
+    </div>
+  </section>
+</Base>

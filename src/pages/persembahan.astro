@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Card from '../components/Card.astro';
+import { SITE } from '../data/site.mjs';
+---
+<Base title="Persembahan" description="Cara memberi persembahan kepada GKY Citra Garden.">
+  <Hero kicker="Persembahan" title="Memberi dengan sukacita" lead="Persembahan Anda mendukung pelayanan gereja dan misi." />
+  <section>
+    <div class="wrap">
+      <h2>Transfer bank</h2>
+      <Card title="[NAMA BANK] [NOMOR REKENING]">Atas nama [NAMA REKENING]</Card>
+      <p>Pertanyaan tentang persembahan? <a href={SITE.whatsapp}>Hubungi kami lewat WhatsApp</a> atau baca <a href="/tentang/faq/">FAQ</a>.</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,11 @@
+---
+import { SITE, SERVICE_TIMES } from '../data/site.mjs';
+---
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div><h2>{SITE.name}</h2><p>{SITE.address}</p></div>
+    <div><h2>Jadwal ibadah</h2><p>{SERVICE_TIMES.map((t, i) => <>{i > 0 && <br />}{t}</>)}</p></div>
+    <div><h2>Hubungi kami</h2><p>{SITE.phone}<br /><a href={`mailto:${SITE.email}`}>{SITE.email}</a><br /><a href={SITE.whatsapp}>WhatsApp {SITE.whatsappLabel}</a></p></div>
+    <div><h2>Lainnya</h2><p><a href={SITE.instagram}>Instagram @gky_citra</a><br /><a href={SITE.maps}>Peta lokasi</a></p></div>
+  </div>
+</footer>

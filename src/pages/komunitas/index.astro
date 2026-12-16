@@ -1,0 +1,73 @@
+---
+// Text taken from the previous gkycitra.com (December 2026). To be checked by the church.
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Jump from '../../components/Jump.astro';
+import { SITE } from '../../data/site.mjs';
+
+const komisi = [
+  { id: 'anak', nama: 'Komisi Anak', isi: ['[DESKRIPSI KOMISI ANAK]'] },
+  { id: 'remaja', nama: 'Komisi Remaja', jadwal: 'Kebaktian remaja: Minggu [JAM]', isi: ['Untuk remaja usia SMP sampai SMA (12 sampai 17 tahun). Remaja belajar, dilatih dan bertumbuh lewat pelayanan di Kebaktian Remaja, retret, camping, seminar, olahraga dan berbagai kegiatan bersama.'] },
+  { id: 'pemuda', nama: 'Komisi Pemuda', jadwal: 'Setiap Sabtu, 17.00 sampai 19.00', isi: ['Komunitas untuk mahasiswa dan pemuda yang sudah bekerja dan belum menikah. Selain persekutuan rutin, ada retret, kelas pranikah, seminar, pelayanan sosial dan misi, serta olahraga.'] },
+  { id: 'pasutri', nama: 'Komisi Pasutri', isi: ['[DESKRIPSI KOMISI PASUTRI]'] },
+  { id: 'wanita', nama: 'Komisi Wanita', jadwal: 'Setiap Jumat, 10.30 sampai 12.00, Ruang Serbaguna lantai 1', isi: ['Memperlengkapi para ibu dan wanita agar menjadi teladan di keluarga, gereja dan lingkungannya, lewat persekutuan dengan tema yang praktis dan berguna. Ada juga Paduan Suara Sharon.'] },
+  { id: 'kaleb', nama: 'Komisi Kaleb', jadwal: 'Setiap Kamis, 10.30, Ruang Serbaguna lantai 1 (bahasa Mandarin)', isi: ['Membina iman jemaat lanjut usia (55 tahun ke atas) agar hidup penuh sukacita dan tetap melayani. Ada senam khusus dan Paduan Suara Kaleb.'] },
+];
+const wilayah = [
+  ['1A', 'Citra Garden 1 dan 1 Ext., Poris, Puri Permata, Taman Royal, Modernland, Cipondoh, Green Lake, Taman Semanan dan sekitarnya'],
+  ['1B', 'Arcadia, Batuceper, Peta, Citra Garden 7, Kalideres, Duta Garden dan sekitarnya'],
+  ['2A', 'Citra Garden 2, Utan Jati dan sekitarnya'],
+  ['2B', 'Daan Mogot Baru'],
+  ['3A dan 5', 'Citra Garden 3, 5, 6, 8, Citra Garden 2 Ext., Golden Palem, Menceng dan sekitarnya'],
+  ['3B', 'Taman Palem, City Resort, Golf Lake, City Garden, City Park, Cengkareng Elok dan sekitarnya'],
+  ['4', 'Taman Surya, Permata Taman Palem, Taman Palem Lestari, Sumur Bor dan sekitarnya'],
+  ['6 (luar)', 'Jemaat di luar wilayah di atas, digembalakan lewat telepon dan media lain'],
+];
+const formulir = ['Baptisan anak', 'Baptisan dewasa', 'Sidi', 'Atestasi masuk', 'Mutasi masuk', 'Bimbingan pranikah', 'Pemberkatan dan pembaharuan nikah'];
+---
+<Base title="Komunitas" description="Komisi, perwilayahan dan KeHati, pembinaan warga gereja dan perpustakaan GKY Citra Garden.">
+  <Hero kicker="GKY Citra Garden" title="Komunitas" lead="Temukan teman bertumbuh sesuai usia dan tempat tinggal Anda." />
+  <Jump items={[['anak', 'Komisi'], ['wilayah', 'Perwilayahan & KeHati'], ['pembinaan', 'Pembinaan'], ['perpustakaan', 'Perpustakaan']]} />
+
+  {komisi.map((k, i) => (
+    <section id={k.id} class={i % 2 ? 'soft' : undefined}>
+      <div class="wrap">
+        <h2>{k.nama}</h2>
+        {k.jadwal && <p><strong>{k.jadwal}</strong></p>}
+        {k.isi.map((p) => <p>{p}</p>)}
+      </div>
+    </section>
+  ))}
+
+  <section id="wilayah">
+    <div class="wrap prose">
+      <h2>Perwilayahan dan KeHati</h2>
+      <p>"Semua orang diperhatikan, tidak ada yang tidak diperhatikan, semua adalah pemerhati." Sejak 2007 jemaat dibagi dalam wilayah, sektor, dan kelompok Pemerhati yang disebut KeHati.</p>
+      <ul>{wilayah.map(([w, d]) => <li><strong>Wilayah {w}</strong>: {d}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="soft" id="pembinaan">
+    <div class="wrap prose">
+      <h2>Pembinaan warga gereja</h2>
+      <h3>Menjadi anggota jemaat</h3>
+      <p>Setelah beribadah di GKY Citra Garden selama 6 bulan, Anda dapat mengajukan diri menjadi jemaat.</p>
+      <ul>
+        <li><strong>Katekisasi</strong>: bagi yang belum dibaptis dewasa. Kelas diadakan dua kali setahun, sekitar Februari sampai Mei (baptisan Juni) dan Agustus sampai November (baptisan Desember).</li>
+        <li><strong>Atestasi</strong>: bagi yang sudah dibaptis dewasa di gereja sealiran. Dari aliran lain dapat diterima setelah mengikuti beberapa pertemuan bimbingan.</li>
+      </ul>
+      <h3>Formulir</h3>
+      <p>Tersedia formulir untuk:</p>
+      <ul>{formulir.map((f) => <li>{f}</li>)}</ul>
+      <p>Mintalah formulir melalui <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, lalu kirimkan kembali beserta dokumen yang diminta ke alamat yang sama.</p>
+    </div>
+  </section>
+
+  <section id="perpustakaan">
+    <div class="wrap">
+      <h2>Perpustakaan dan kolportase</h2>
+      <p>Perpustakaan menyediakan dan meminjamkan buku rohani, majalah, jurnal teologi dan media audio-visual untuk pertumbuhan jemaat.</p>
+      <p>Kolportase menjual Alkitab, buku dan majalah rohani dengan harga modal.</p>
+    </div>
+  </section>
+</Base>

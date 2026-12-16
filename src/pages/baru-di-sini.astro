@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Card from '../components/Card.astro';
+import { SITE, SUNDAY_TIMES } from '../data/site.mjs';
+---
+<Base title="Baru di Sini?" description="Informasi untuk pengunjung pertama GKY Citra Garden: jadwal, lokasi, parkir dan Sekolah Minggu.">
+  <Hero kicker="Untuk pengunjung pertama" title="Baru di sini?" lead="Kami senang Anda ingin datang. Inilah yang perlu Anda ketahui sebelum berkunjung.">
+    <a class="btn gold" href="#lokasi">Lihat lokasi</a>
+  </Hero>
+  <section>
+    <div class="wrap">
+      <h2>Sebelum datang</h2>
+      <div class="grid">
+        <Card title="Kapan ibadahnya?">Minggu pukul {SUNDAY_TIMES}. Ibadah berlangsung sekitar [DURASI].</Card>
+        <Card title="Parkir di mana?">[INFORMASI PARKIR]</Card>
+        <Card title="Pakai baju apa?">[SARAN BERPAKAIAN]</Card>
+        <Card title="Bagaimana dengan anak?">Sekolah Minggu pukul [JAM] di [RUANG].</Card>
+        <Card title="Apa yang terjadi?">Pujian, doa, pembacaan Alkitab dan khotbah.</Card>
+        <Card title="Siapa yang menyambut?">[TIM PENYAMBUT] dapat Anda temui di [TEMPAT].</Card>
+      </div>
+    </div>
+  </section>
+  <section class="soft" id="lokasi">
+    <div class="wrap">
+      <h2>Lokasi</h2>
+      <p>{SITE.address}</p>
+      <p><a class="btn" href={SITE.maps}>Buka di Google Maps</a></p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <h2>Ada pertanyaan?</h2>
+      <p>Hubungi kami sebelum datang. Kami akan membantu.</p>
+      <p><a class="btn give" href={SITE.whatsapp}>Tanya lewat WhatsApp</a></p>
+    </div>
+  </section>
+</Base>
