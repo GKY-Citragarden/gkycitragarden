@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import { content } from '../../lib/content';
+import { safeUrl } from '../../lib/notices.mjs';
+
+const { ministers } = await content;
+---
+<Base title="Hamba Tuhan" description="Para hamba Tuhan yang melayani di GKY Citra Garden.">
+  <Hero kicker="Tentang Kami" title="Hamba Tuhan" lead="Mereka yang menggembalakan dan melayani jemaat." />
+  <section>
+    <div class="wrap">
+      {ministers.length > 0
+        ? <div class="grid">{ministers.map((m) => (
+            <div class="card">
+              {safeUrl(m.photo_url ?? '') && <img class="avatar" src={safeUrl(m.photo_url ?? '')!} alt={`Foto ${m.name}`} loading="lazy" width="96" height="96" />}
+              <h3>{m.name}</h3>
+              <p><strong>{m.role}</strong></p>
+              {m.bio && <p>{m.bio}</p>}
+            </div>
+          ))}</div>
+        : <p>Profil hamba Tuhan akan tersedia di sini.</p>}
+      <p><a class="link" href="/tentang/#pelayan">Kembali ke daftar hamba Tuhan dan majelis</a></p>
+    </div>
+  </section>
+</Base>

@@ -4,6 +4,9 @@ import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import Jump from '../../components/Jump.astro';
 import { SITE } from '../../data/site.mjs';
+import { content } from '../../lib/content';
+
+const { areas } = await content;
 
 const komisi = [
   { id: 'anak', nama: 'Komisi Anak', isi: ['[DESKRIPSI KOMISI ANAK]'] },
@@ -44,6 +47,15 @@ const formulir = ['Baptisan anak', 'Baptisan dewasa', 'Sidi', 'Atestasi masuk', 
       <h2>Perwilayahan dan KeHati</h2>
       <p>"Semua orang diperhatikan, tidak ada yang tidak diperhatikan, semua adalah pemerhati." Sejak 2007 jemaat dibagi dalam wilayah, sektor, dan kelompok Pemerhati yang disebut KeHati.</p>
       <ul>{wilayah.map(([w, d]) => <li><strong>Wilayah {w}</strong>: {d}</li>)}</ul>
+      {areas.length > 0 && (
+        <>
+          <h3>Gembala wilayah</h3>
+          <table class="plain">
+            <thead><tr><th scope="col">Wilayah</th><th scope="col">Gembala</th></tr></thead>
+            <tbody>{areas.map((a) => <tr><th scope="row">{a.name}</th><td>{a.gembala}</td></tr>)}</tbody>
+          </table>
+        </>
+      )}
     </div>
   </section>
 

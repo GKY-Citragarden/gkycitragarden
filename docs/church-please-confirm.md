@@ -13,6 +13,8 @@ These are on the new pages. The old site was inconsistent or looks out of date.
 - [ ] **Choirs and music teams** (Sanctus 1 and 2, Sharon, Kaleb) still active?
 - [ ] **Library:** the old page still mentions pandemic restrictions; that sentence was left out. How does borrowing work now?
 - [ ] **Forms:** the new site asks people to request them by email. Send the current PDF versions if they should be downloadable.
+- [ ] **Berita duka, pernikahan, hamba Tuhan:** the pages are ready and read from the church app. Each row stays hidden until an admin switches it on. Agree who may switch on a notice or a photo, and that the family (or the minister) has agreed first.
+- [ ] **Wilayah list:** the gembala names come from the app's area list. Is that list current?
 
 ## Left off the new pages
 

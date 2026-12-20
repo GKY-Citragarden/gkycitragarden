@@ -6,6 +6,9 @@ import Jump from '../../components/Jump.astro';
 import Card from '../../components/Card.astro';
 import iman from '../../data/iman.json';
 import { SITE } from '../../data/site.mjs';
+import { content } from '../../lib/content';
+
+const { ministers } = await content;
 
 const hambaTuhan = [
   { title: 'GKY Citra Garden', names: ['Pdt. Yohanes Adrie Hartopo (Gembala Sidang)', 'Pdt. Susanto Mulyadi', 'Pdt. Mathindas K. Wenas', 'GI. Jonathan Rofel Sitorus', 'GI. Tomy Setiawan', 'GI. Lusiana Susanty', 'GI. Meiti Gunawan', 'GI. Mike Dartina Komang', 'GI. Elsha Graciana Putri Suwarno', 'GI. Aldi Darmawan Sie', 'GI. Berna Aditya Banuwati', 'GI. Yohanes Marella', 'GI. Eliazar Levi Musabani'] },
@@ -57,6 +60,7 @@ const majelis = ['Rizal Matulatan (Ketua)', 'Husin Hartono (Keuangan)', 'Inderaw
       <div class="grid">
         {hambaTuhan.map((g) => <div><h3>{g.title}</h3><ul>{g.names.map((n) => <li>{n}</li>)}</ul></div>)}
       </div>
+      {ministers.length > 0 && <p><a class="link" href="/tentang/hamba-tuhan/">Lihat foto dan riwayat singkat hamba Tuhan</a></p>}
       <h3>Majelis (Penatua)</h3>
       <ul>{majelis.map((n) => <li>{n}</li>)}</ul>
     </div>

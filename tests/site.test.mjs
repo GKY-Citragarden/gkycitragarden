@@ -79,3 +79,15 @@ test('every page is mobile-ready: viewport, menu button and a menu it controls',
 test('every page has the church photo banner', () => {
   for (const [page, html] of pages) assert.match(html, /class="hero hero-photo"[^>]*hero-gereja\.jpg/, page);
 });
+
+test('the community pages are built, linked and keep their content out of the build', () => {
+  for (const url of ['/media/berita-duka/', '/media/pernikahan/']) {
+    const html = pages.get(fileFor(url));
+    assert.ok(html, url);
+    assert.ok(html.includes('data-url="https://app.gkycitra.com/api/public/v1/'), `${url} loads its list from gky-api in the browser`);
+    assert.ok(html.includes('<noscript>'), url);
+  }
+  assert.ok(pages.get('/media/index.html').includes('href="/media/berita-duka/"'));
+  assert.ok(pages.get('/media/index.html').includes('href="/media/pernikahan/"'));
+  assert.ok(pages.has(fileFor('/tentang/hamba-tuhan/')));
+});

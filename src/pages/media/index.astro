@@ -10,7 +10,7 @@ const { devotional, announcements } = await content;
 ---
 <Base title="Media" description="Renungan, khotbah, pengumuman, warta dan Majalah Hikmat GKY Citra Garden.">
   <Hero kicker="GKY Citra Garden" title="Media" lead="Renungan, khotbah, warta dan kabar jemaat." />
-  <Jump items={[['renungan', 'Renungan'], ['khotbah', 'Khotbah'], ['pengumuman', 'Pengumuman'], ['warta', 'Warta & jadwal'], ['hikmat', 'Majalah Hikmat']]} />
+  <Jump items={[['renungan', 'Renungan'], ['khotbah', 'Khotbah'], ['pengumuman', 'Pengumuman'], ['warta', 'Warta & jadwal'], ['kabar', 'Kabar jemaat'], ['hikmat', 'Majalah Hikmat']]} />
 
   <section id="renungan">
     <div class="wrap prose">
@@ -48,7 +48,14 @@ const { devotional, announcements } = await content;
     </div>
   </section>
 
-  <section id="hikmat">
+  <section id="kabar">
+    <div class="wrap">
+      <h2>Kabar jemaat</h2>
+      <p><a class="btn" href="/media/berita-duka/">Berita duka</a> <a class="btn" href="/media/pernikahan/">Pemberkatan pernikahan</a></p>
+    </div>
+  </section>
+
+  <section class="soft" id="hikmat">
     <div class="wrap">
       <h2>Majalah Hikmat</h2>
       <p>Media komunikasi dan pembinaan jemaat GKY Citra Garden, berisi artikel fokus, pembinaan, apologetika, perjalanan iman, renungan dan resensi buku.</p>

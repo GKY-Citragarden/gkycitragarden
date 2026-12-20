@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Notices from '../../components/Notices.astro';
+import { SITE } from '../../data/site.mjs';
+---
+<Base title="Pemberkatan Pernikahan" description="Jadwal pemberkatan pernikahan di GKY Citra Garden yang akan datang.">
+  <Hero kicker="Media" title="Pemberkatan Pernikahan" lead="Doakan pasangan yang akan menikah di dalam Tuhan." />
+  <section>
+    <div class="wrap">
+      <Notices kind="weddings" empty="Belum ada jadwal pemberkatan pernikahan." />
+      <p class="muted">Informasi bimbingan pranikah dan pemberkatan ada di <a href="/komunitas/#pembinaan">halaman Komunitas</a>, atau hubungi <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+  </section>
+</Base>
