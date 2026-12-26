@@ -22,11 +22,6 @@ const { warta, devotional, announcements, sermons } = await content;
           <>
             <h2>Sorotan</h2>
             <Highlights items={announcements} />
-            <p class="quick">
-              {warta?.pdf_url && <a class="link" href={warta.pdf_url}>Warta {dateId(warta.date)} (PDF)</a>}
-              {devotional && <a class="link" href="/media/#renungan">Renungan: {devotional.title}</a>}
-              <a class="link" href="/media/warta/">Warta dan jadwal lengkap</a>
-            </p>
           </>
         )
         : (
