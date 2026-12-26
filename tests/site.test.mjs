@@ -109,15 +109,29 @@ test('home page: banner with a Rekaman Khotbah button to the YouTube channel', (
   assert.match(home, /class="hero hero-photo sermon-hero"[\s\S]*?<h2[^>]*>[^<]+<\/h2>[\s\S]*?<a class="btn gold" href="https:\/\/www\.youtube\.com\/[^"]+">Rekaman Khotbah<\/a>/);
 });
 
-test('Tentang Kami and Komunitas: each section is its own page, listed in a submenu', () => {
+test('Tentang Kami and Pembinaan: each section is its own page, listed in a submenu', () => {
   const about = NAV.find((n) => n.path === '/tentang/');
   assert.ok(about.children.length >= 6);
   const home = pages.get('/index.html');
-  const community = NAV.find((n) => n.path === '/komunitas/');
-  assert.ok(community.children.length >= 4);
-  for (const c of [...about.children, ...community.children]) {
+  const pembinaan = NAV.find((n) => n.path === '/pembinaan/');
+  assert.equal(pembinaan.children.length, 3);
+  for (const c of [...about.children, ...pembinaan.children]) {
     assert.ok(pages.has(fileFor(c.path)), c.path);
     assert.ok(home.includes(`<a href="${c.path}"`), `${c.path} is in the submenu`);
   }
   assert.ok(!pages.get('/tentang/index.html').includes('id="visi"'), 'the overview no longer holds the long sections');
+});
+
+test('Komunitas keeps only Komisi; Pembinaan is its own menu with its own page', () => {
+  const labels = NAV.map((n) => n.label);
+  assert.ok(labels.indexOf('Pembinaan') === labels.indexOf('Komunitas') + 1, 'Pembinaan follows Komunitas');
+  assert.ok(!NAV.find((n) => n.path === '/komunitas/').children, 'Komunitas has no submenu left');
+  const community = pages.get('/komunitas/index.html');
+  assert.ok(community.includes('href="/komunitas/komisi/"'));
+  for (const gone of ['perwilayahan', 'pembinaan', 'perpustakaan']) {
+    assert.ok(!pages.has(`/komunitas/${gone}/index.html`), `/komunitas/${gone}/ moved to /pembinaan/`);
+    assert.ok(!community.includes(`/komunitas/${gone}/`));
+  }
+  const landing = pages.get('/pembinaan/index.html');
+  for (const c of NAV.find((n) => n.path === '/pembinaan/').children) assert.ok(landing.includes(`href="${c.path}"`), c.path);
 });

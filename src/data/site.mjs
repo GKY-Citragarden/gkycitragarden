@@ -43,11 +43,11 @@ export const NAV = [
     { label: 'Tanya Jawab (FAQ)', path: '/tentang/faq/' },
   ] },
   { label: 'Ibadah', path: '/ibadah/' },
-  { label: 'Komunitas', path: '/komunitas/', children: [
-    { label: 'Komisi', path: '/komunitas/komisi/' },
-    { label: 'Perwilayahan dan KeHati', path: '/komunitas/perwilayahan/' },
-    { label: 'Pembinaan Warga Gereja', path: '/komunitas/pembinaan/' },
-    { label: 'Perpustakaan dan Kolportase', path: '/komunitas/perpustakaan/' },
+  { label: 'Komunitas', path: '/komunitas/' },
+  { label: 'Pembinaan', path: '/pembinaan/', children: [
+    { label: 'Perwilayahan dan KeHati', path: '/pembinaan/perwilayahan/' },
+    { label: 'Pembinaan Warga Gereja', path: '/pembinaan/warga-gereja/' },
+    { label: 'Perpustakaan dan Kolportase', path: '/pembinaan/perpustakaan/' },
   ] },
   { label: 'Pelayanan', path: '/pelayanan/' },
 ];
