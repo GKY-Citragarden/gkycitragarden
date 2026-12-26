@@ -100,4 +100,5 @@ test('home page: highlights carousel with one labelled slide per item', () => {
   assert.ok(!home.includes('>Pengumuman<'), 'announcements are not listed twice');
   assert.equal((home.match(/data-open="/g) ?? []).length, 3, 'every picture opens its message');
   assert.ok(home.includes('<dialog'));
+  assert.ok(home.includes('data-pause'), 'the visitor can stop the automatic turning');
 });

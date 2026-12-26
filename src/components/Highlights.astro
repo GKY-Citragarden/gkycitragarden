@@ -1,7 +1,8 @@
 ---
 // The "App Highlights" from gky-api as a carousel of pictures. Pressing a picture opens its message in a pop-up.
-// Without JavaScript each picture is a link to the image and the row can be swiped; the script adds the pop-up,
-// the previous/next buttons and the counter. It does not move by itself.
+// Each picture keeps its own shape and the previous and next pictures show at the sides. The script makes it loop,
+// turns it every 7 seconds (it stops on hover, focus, a pop-up, a hidden tab, the Jeda button or reduced-motion
+// settings) and adds the pop-up and the buttons. Without JavaScript each picture is a link to the image in a swipeable row.
 import { cleanHtml } from '../lib/clean.mjs';
 interface Props { items: { image: string | null; description: string }[] }
 const { items } = Astro.props;
@@ -15,7 +16,7 @@ const label = (html: string, i: number) => {
     {items.map((a, i) => (
       <article class="slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} dari ${items.length}`}>
         <a class="slide-open" href={a.image!} data-open={i} aria-label={label(a.description, i)}>
-          <img src={a.image!} alt="" loading={i === 0 ? 'eager' : 'lazy'} />
+          <img src={a.image!} alt="" />
         </a>
         <template data-message set:html={cleanHtml(a.description)} />
       </article>
@@ -26,6 +27,7 @@ const label = (html: string, i: number) => {
       <button type="button" data-prev aria-label="Sebelumnya">‹</button>
       <span data-count aria-live="polite">1 / {items.length}</span>
       <button type="button" data-next aria-label="Berikutnya">›</button>
+      <button type="button" class="pause" data-pause>Jeda</button>
     </div>
   )}
   <dialog class="message" aria-label="Pesan sorotan">
@@ -34,49 +36,118 @@ const label = (html: string, i: number) => {
   </dialog>
 </div>
 <script>
+  const INTERVAL = 7000;
+
   document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
     const track = root.querySelector<HTMLElement>('.track')!;
-    const slides = track.querySelectorAll<HTMLElement>('.slide');
+    const originals = Array.from(track.querySelectorAll<HTMLElement>('.slide'));
+    const n = originals.length;
+    const loop = n > 1;
     const dialog = root.querySelector<HTMLDialogElement>('dialog')!;
     const body = dialog.querySelector<HTMLElement>('.message-body')!;
 
-    // The pop-up
-    let opener: HTMLElement | null = null;
-    root.querySelectorAll<HTMLAnchorElement>('[data-open]').forEach((a) => {
-      a.addEventListener('click', (e) => {
-        e.preventDefault();
-        opener = a;
-        const tpl = a.closest('.slide')!.querySelector<HTMLTemplateElement>('template[data-message]')!;
-        body.replaceChildren(tpl.content.cloneNode(true));
-        if (!body.textContent!.trim()) body.textContent = 'Tidak ada pesan untuk sorotan ini.';
-        dialog.showModal();
-        body.scrollTop = 0;
+    // For a loop, a copy of the set on each side so there is always a picture before and after.
+    if (loop) {
+      const copy = (s: HTMLElement) => {
+        const c = s.cloneNode(true) as HTMLElement;
+        c.setAttribute('aria-hidden', 'true');
+        c.querySelectorAll('a').forEach((a) => (a.tabIndex = -1));
+        return c;
+      };
+      track.prepend(...originals.map(copy));
+      track.append(...originals.map(copy));
+      root.classList.add('is-loop');
+    }
+    const slides = Array.from(track.querySelectorAll<HTMLElement>('.slide'));
+
+    // Position
+    const centerLeft = (s: HTMLElement) => s.offsetLeft + s.offsetWidth / 2 - track.clientWidth / 2;
+    const nearest = () => {
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let best = 0, dist = Infinity;
+      slides.forEach((s, i) => {
+        const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid);
+        if (d < dist) { dist = d; best = i; }
       });
+      return best;
+    };
+    const jump = (i: number) => { track.scrollLeft = centerLeft(slides[i]); };
+    let reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const goTo = (i: number) => track.scrollTo({ left: centerLeft(slides[Math.max(0, Math.min(slides.length - 1, i))]), behavior: reduce ? 'auto' : 'smooth' });
+
+    const count = root.querySelector<HTMLElement>('[data-count]');
+    let cur = loop ? n : 0;
+    const update = () => {
+      cur = nearest();
+      slides.forEach((s, i) => s.classList.toggle('is-current', i === cur));
+      if (count) count.textContent = `${(cur % n) + 1} / ${n}`;
+    };
+    // After a move ends, step back into the middle set so the loop never runs out.
+    let idle = 0;
+    const settle = () => {
+      if (!loop) return;
+      const k = nearest();
+      if (k < n) jump(k + n); else if (k >= 2 * n) jump(k - n);
+      update();
+    };
+    track.addEventListener('scroll', () => { update(); clearTimeout(idle); idle = window.setTimeout(settle, 150); }, { passive: true });
+
+    // Pictures change the widths as they load, so keep the current one centred until the visitor moves it.
+    let moved = false;
+    const recenter = () => { if (loop) { jump(moved ? cur : n); update(); } };
+    track.querySelectorAll('img').forEach((img) => { if (!img.complete) img.addEventListener('load', recenter); });
+    addEventListener('resize', recenter);
+    recenter();
+    update();
+
+    // Pop-up
+    let opener: HTMLElement | null = null;
+    track.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-open]');
+      if (!a) return;
+      e.preventDefault();
+      const slide = a.closest<HTMLElement>('.slide')!;
+      if (loop && slides.indexOf(slide) !== cur) { moved = true; goTo(slides.indexOf(slide)); restart(); return; }
+      opener = a;
+      const tpl = slide.querySelector<HTMLTemplateElement>('template[data-message]')!;
+      body.replaceChildren(tpl.content.cloneNode(true));
+      if (!body.textContent!.trim()) body.textContent = 'Tidak ada pesan untuk sorotan ini.';
+      dialog.showModal();
+      body.scrollTop = 0;
     });
     dialog.addEventListener('close', () => opener?.focus());
     dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 
-    // The buttons and counter
-    const count = root.querySelector<HTMLElement>('[data-count]');
-    const prev = root.querySelector<HTMLButtonElement>('[data-prev]');
-    const next = root.querySelector<HTMLButtonElement>('[data-next]');
-    if (!count || !prev || !next) return;
-    const index = () => Math.round(track.scrollLeft / track.clientWidth);
-    const go = (i: number) => track.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, i)) * track.clientWidth });
-    const update = () => {
-      const i = index();
-      count.textContent = `${i + 1} / ${slides.length}`;
-      prev.disabled = i <= 0;
-      next.disabled = i >= slides.length - 1;
-    };
-    prev.addEventListener('click', () => go(index() - 1));
-    next.addEventListener('click', () => go(index() + 1));
-    track.addEventListener('scroll', update, { passive: true });
+    if (!loop) return;
+
+    // Buttons, keys and turning by itself
+    const step = (d: number) => { moved = true; goTo(cur + d); restart(); };
+    root.querySelector('[data-prev]')!.addEventListener('click', () => step(-1));
+    root.querySelector('[data-next]')!.addEventListener('click', () => step(1));
     track.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index() - 1); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(index() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
     });
-    update();
+    track.addEventListener('pointerdown', () => { moved = true; restart(); });
+
+    let paused = reduce, hover = false, focused = false;
+    const pause = root.querySelector<HTMLButtonElement>('[data-pause]')!;
+    const showPause = () => {
+      pause.textContent = paused ? 'Putar' : 'Jeda';
+      pause.setAttribute('aria-label', paused ? 'Putar sorotan otomatis' : 'Jeda sorotan otomatis');
+      count?.setAttribute('aria-live', paused ? 'polite' : 'off');
+    };
+    pause.addEventListener('click', () => { paused = !paused; showPause(); });
+    root.addEventListener('mouseenter', () => (hover = true));
+    root.addEventListener('mouseleave', () => (hover = false));
+    root.addEventListener('focusin', () => (focused = true));
+    root.addEventListener('focusout', () => (focused = false));
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => { reduce = e.matches; if (reduce) paused = true; showPause(); });
+    let timer = 0;
+    const tick = () => { if (!paused && !hover && !focused && !dialog.open && !document.hidden) goTo(cur + 1); };
+    function restart() { clearInterval(timer); timer = window.setInterval(tick, INTERVAL); }
+    showPause();
+    restart();
   });
 </script>
