@@ -9,6 +9,7 @@ import announcementsFixture from '../../data/fixtures/announcements.json';
 import sermonsFixture from '../../data/fixtures/sermons.json';
 import ministersFixture from '../../data/fixtures/ministers.json';
 import areasFixture from '../../data/fixtures/areas.json';
+import sermonsSnapshot from '../../data/sermons-snapshot.json';
 
 const live = process.env.GKY_LIVE === '1';
 const fixtures: Record<string, unknown> = { warta: wartaFixture, devotional: devotionalFixture, announcements: announcementsFixture, sermons: sermonsFixture, ministers: ministersFixture, areas: areasFixture };
@@ -68,7 +69,7 @@ export type Sermon = { id: string; title: string; date: string };
 
 // The feed often answers 503 for a while. It is tried up to six times, alternating between the channel feed and the
 // uploads-playlist feed. When GKY_CACHE_DIR is set (CI keeps that folder between runs) the last good list is saved
-// there, and used if every attempt fails.
+// there, and used if every attempt fails; after that comes data/sermons-snapshot.json.
 const feeds = [`channel_id=${SITE.youtube.channelId}`, `playlist_id=UU${SITE.youtube.channelId.slice(2)}`];
 
 async function youtubeSermons(): Promise<Sermon[]> {
@@ -99,6 +100,11 @@ async function youtubeSermons(): Promise<Sermon[]> {
       } catch {
         /* nothing saved yet */
       }
+    }
+    // Last resort: the list stored in the repository (npm run snapshot:sermons). Older, but real.
+    if (sermonsSnapshot.length > 0) {
+      console.warn(`  content sermons: YouTube did not answer (${(e as Error).message}); using the list stored in the repository`);
+      return sermonsSnapshot as Sermon[];
     }
     throw e;
   }

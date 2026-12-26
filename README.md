@@ -43,4 +43,4 @@ curl -X POST https://api.github.com/repos/GKY-Citragarden/gkycitragarden/dispatc
 
 The token is a fine-grained personal access token for this repository with "Contents: read and write" permission (the dispatches endpoint needs it). Keep it only in gky-api's server settings, never in the site or this repository. gky-api does not send this request yet.
 
-The YouTube feed often answers 503 for a while. The build tries it up to six times (alternating between two feed addresses) and, on CI, keeps the last good list in a cache. If YouTube never answers, the build uses that saved list. With no saved list the build stops and the last published site stays online.
+The YouTube feed often answers 503 for a while. The build tries it up to six times (alternating between two feed addresses) and, on CI, keeps the last good list in a cache. If YouTube never answers, the build uses that saved list, and after that the list stored in `data/sermons-snapshot.json`. Refresh that file now and then with `npm run snapshot:sermons` and commit it, so the last resort is not weeks old.

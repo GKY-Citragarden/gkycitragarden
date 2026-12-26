@@ -12,7 +12,8 @@
     "build:release": "GKY_LIVE=1 astro build && node scripts/check-placeholders.mjs --fail",
     "preview": "astro preview",
     "checklist": "node scripts/check-placeholders.mjs --md",
-    "test": "astro build && node --test tests/*.test.mjs"
+    "test": "astro build && node --test tests/*.test.mjs",
+    "snapshot:sermons": "node scripts/save-sermons.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.8",
