@@ -37,5 +37,4 @@ export const NAV = [
   { label: 'Ibadah', path: '/ibadah/' },
   { label: 'Komunitas', path: '/komunitas/' },
   { label: 'Pelayanan', path: '/pelayanan/' },
-  { label: 'Media', path: '/media/' },
 ];
