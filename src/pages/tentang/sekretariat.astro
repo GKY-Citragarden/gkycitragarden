@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import { SITE } from '../../data/site.mjs';
+---
+<Base title="Sekretariat" description="Alamat, telepon dan email sekretariat GKY Citra Garden.">
+  <Hero kicker="Tentang Kami" title="Sekretariat" lead="Hubungi kami." />
+  <section>
+    <div class="wrap">
+      <p>{SITE.address}<br />Telepon {SITE.phone}<br /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      <p><a class="link" href="/tentang/faq/">Pertanyaan yang sering diajukan</a></p>
+    </div>
+  </section>
+</Base>

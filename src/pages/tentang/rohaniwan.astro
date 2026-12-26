@@ -1,4 +1,5 @@
 ---
+// The list comes from gky-api (ministers), read when the site is built. Nothing is typed here.
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import { content } from '../../lib/content';
@@ -6,8 +7,8 @@ import { safeUrl } from '../../lib/notices.mjs';
 
 const { ministers } = await content;
 ---
-<Base title="Hamba Tuhan" description="Para hamba Tuhan yang melayani di GKY Citra Garden.">
-  <Hero kicker="Tentang Kami" title="Hamba Tuhan" lead="Mereka yang menggembalakan dan melayani jemaat." />
+<Base title="Rohaniwan" description="Para rohaniwan yang melayani di GKY Citra Garden.">
+  <Hero kicker="Tentang Kami" title="Rohaniwan" lead="Mereka yang menggembalakan dan melayani jemaat." />
   <section>
     <div class="wrap">
       {ministers.length > 0
@@ -19,8 +20,7 @@ const { ministers } = await content;
               {m.bio && <p>{m.bio}</p>}
             </div>
           ))}</div>
-        : <p>Profil hamba Tuhan akan tersedia di sini.</p>}
-      <p><a class="link" href="/tentang/#pelayan">Kembali ke daftar hamba Tuhan dan majelis</a></p>
+        : <p>Daftar rohaniwan akan tersedia di sini.</p>}
     </div>
   </section>
 </Base>

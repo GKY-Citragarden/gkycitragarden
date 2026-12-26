@@ -90,7 +90,7 @@ test('the community pages are built, linked and keep their content out of the bu
   }
   assert.ok(pages.get('/media/index.html').includes('href="/media/berita-duka/"'));
   assert.ok(pages.get('/media/index.html').includes('href="/media/pernikahan/"'));
-  assert.ok(pages.has(fileFor('/tentang/hamba-tuhan/')));
+  assert.ok(pages.has(fileFor('/tentang/rohaniwan/')));
 });
 
 test('home page: highlights carousel with one labelled slide per item', () => {
@@ -107,4 +107,15 @@ test('home page: highlights carousel with one labelled slide per item', () => {
 test('home page: banner with a Rekaman Khotbah button to the YouTube channel', () => {
   const home = pages.get('/index.html');
   assert.match(home, /class="hero hero-photo sermon-hero"[\s\S]*?<h2[^>]*>[^<]+<\/h2>[\s\S]*?<a class="btn gold" href="https:\/\/www\.youtube\.com\/[^"]+">Rekaman Khotbah<\/a>/);
+});
+
+test('Tentang Kami: each section is its own page, listed in a submenu', () => {
+  const about = NAV.find((n) => n.path === '/tentang/');
+  assert.ok(about.children.length >= 6);
+  const home = pages.get('/index.html');
+  for (const c of about.children) {
+    assert.ok(pages.has(fileFor(c.path)), c.path);
+    assert.ok(home.includes(`<a href="${c.path}"`), `${c.path} is in the submenu`);
+  }
+  assert.ok(!pages.get('/tentang/index.html').includes('id="visi"'), 'the overview no longer holds the long sections');
 });

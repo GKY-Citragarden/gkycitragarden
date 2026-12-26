@@ -32,7 +32,15 @@ export const SUNDAY_YOUTH_TIMES = '08.00 dan 10.30';
 export const SERVICE_TIMES = [`Kebaktian Umum: Minggu ${SUNDAY_TIMES}`, 'City Park: Minggu 08.30', `Sekolah Minggu: Minggu ${SUNDAY_SCHOOL_TIMES}`, 'Doa Malam: Rabu 19.30'];
 
 export const NAV = [
-  { label: 'Tentang Kami', path: '/tentang/' },
+  { label: 'Tentang Kami', path: '/tentang/', children: [
+    { label: 'Visi & Misi', path: '/tentang/visi-misi/' },
+    { label: 'Pengakuan Iman', path: '/tentang/pengakuan-iman/' },
+    { label: 'Sejarah', path: '/tentang/sejarah/' },
+    { label: 'Rohaniwan', path: '/tentang/rohaniwan/' },
+    { label: 'Majelis', path: '/tentang/majelis/' },
+    { label: 'Sekretariat', path: '/tentang/sekretariat/' },
+    { label: 'Tanya Jawab (FAQ)', path: '/tentang/faq/' },
+  ] },
   { label: 'Ibadah', path: '/ibadah/' },
   { label: 'Komunitas', path: '/komunitas/' },
   { label: 'Pelayanan', path: '/pelayanan/' },
