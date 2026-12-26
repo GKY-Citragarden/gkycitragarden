@@ -52,6 +52,7 @@ const highlights = announcements.filter((a) => a.image).slice(0, 5);
           ))}
         </div>
       )}
+      {sermons.length === 0 && <p>Video khotbah terbaru ada di kanal YouTube kami.</p>}
       <p><a class="link" href={SITE.youtube.url}>Semua video di YouTube</a></p>
     </div>
   </section>

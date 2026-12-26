@@ -1,6 +1,20 @@
 // Sermons from the church's YouTube channel feed (public, no API key, latest 15 uploads only).
 // A Sunday sermon is titled "YYYY-MM-DD_Title"; the translated copy ends in "_ter.Mandarin".
 
+// Runs fn up to `tries` times, waiting longer after each failure. The YouTube feed now and then answers 503.
+export async function withRetry(fn, { tries = 4, delayMs = 2000, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+  let error;
+  for (let attempt = 1; attempt <= tries; attempt++) {
+    try {
+      return await fn(attempt);
+    } catch (e) {
+      error = e;
+      if (attempt < tries) await sleep(delayMs * attempt);
+    }
+  }
+  throw error;
+}
+
 const decode = (s) => s.replace(/&(amp|lt|gt|quot|#39|apos);/g, (_, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", apos: "'" })[e]);
 
 export function parseSermons(xml, limit = 3) {

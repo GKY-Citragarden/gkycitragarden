@@ -5,7 +5,10 @@ on:
     branches: [main]
   schedule:
     - cron: '15 17 * * *' # 00:15 in Jakarta, for the new day's renungan
+    - cron: '20 * * * 0,1' # every hour on Sunday and Monday (UTC), so a new sermon video shows within the hour
   workflow_dispatch:
+  repository_dispatch:
+    types: [content-changed] # gky-api calls this after an admin saves a highlight, notice or warta (see README)
 permissions:
   contents: read
   pages: write

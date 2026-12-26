@@ -1,7 +1,7 @@
 // Dynamic content, read once at build time. With GKY_LIVE=1 each item comes from gky-api and falls back to
 // data/fixtures/ if that item fails; otherwise it is the fixture. Sermons come from the YouTube channel feed.
 import { SITE } from '../data/site.mjs';
-import { parseSermons } from './youtube.mjs';
+import { parseSermons, withRetry } from './youtube.mjs';
 import wartaFixture from '../../data/fixtures/warta.json';
 import devotionalFixture from '../../data/fixtures/devotional.json';
 import announcementsFixture from '../../data/fixtures/announcements.json';
@@ -48,8 +48,8 @@ async function item<T>(key: string, fetcher: (() => Promise<T>) | null): Promise
       console.log(`  content ${key}: live`);
       return v;
     } catch (e) {
-      // The samples are not real content, so a published build stops instead. An empty sermon list is harmless.
-      if (process.env.GKY_STRICT === '1' && key !== 'sermons') throw e;
+      // The samples are not real content, so a published build stops and the last published site stays up.
+      if (process.env.GKY_STRICT === '1') throw e;
       console.warn(`  content ${key}: live fetch failed (${(e as Error).message}); using fixture`);
     }
   } else {
@@ -66,11 +66,14 @@ export type Area = { id: number; name: string; gembala: string };
 export type Sermon = { id: string; title: string; date: string };
 
 async function youtubeSermons(): Promise<Sermon[]> {
-  const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${SITE.youtube.channelId}`, {
-    signal: AbortSignal.timeout(20_000),
+  return withRetry(async (attempt) => {
+    if (attempt > 1) console.warn(`  content sermons: trying the YouTube feed again (${attempt})`);
+    const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${SITE.youtube.channelId}`, {
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!res.ok) throw new Error(`YouTube feed HTTP ${res.status}`);
+    return parseSermons(await res.text());
   });
-  if (!res.ok) throw new Error(`YouTube feed HTTP ${res.status}`);
-  return parseSermons(await res.text());
 }
 
 export const content = (async () => ({

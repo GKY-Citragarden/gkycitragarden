@@ -19,8 +19,28 @@ npm run checklist       # after a build: write docs/church-text-needed.md, the l
 - `src/layouts/`, `src/components/`, `src/styles/global.css`: shared layout and styles. Only a few lines of JavaScript, for the phone menu (it works without them too); no external requests.
 - Text in `[SQUARE CAPITALS]` is church text still to be supplied.
 
-Not yet shown, because gky-api has no public endpoint for them: sermons, news and events, gallery, banners. The sermon section appears as soon as `sermons` has items.
+Not yet shown, because gky-api has no public endpoint for them: events, gallery, banners. Sermons come from the church's YouTube channel feed.
 
 ## Test site on GitHub Pages
 
 `.github/workflows/pages.yml` builds with live content and publishes on every push to `main`, and daily at 00:15 Jakarta time. In the repository choose Settings > Pages > Source > "GitHub Actions".
+
+### When the site is rebuilt
+
+The pages are built ahead of time, so new content appears only after a rebuild. Rebuilds start:
+
+- on every push to `main`;
+- daily at 00:15 Jakarta time (the new day's renungan);
+- every hour on Sundays and Mondays (UTC), so a new sermon video appears within the hour (GitHub may start scheduled runs a few minutes late);
+- by hand: Actions > Publish site > Run workflow;
+- on request from another system, so that content saved in the gky-api admin appears within minutes:
+
+```
+curl -X POST https://api.github.com/repos/GKY-Citragarden/gkycitragarden/dispatches \
+  -H "Accept: application/vnd.github+json" -H "Authorization: Bearer $GITHUB_TOKEN" \
+  -d '{"event_type":"content-changed"}'
+```
+
+The token is a fine-grained personal access token for this repository with "Contents: read and write" permission (the dispatches endpoint needs it). Keep it only in gky-api's server settings, never in the site or this repository. gky-api does not send this request yet.
+
+The YouTube feed is tried up to four times. If it still fails, the build stops and the last published site stays online.
