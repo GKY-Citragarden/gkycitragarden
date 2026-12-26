@@ -1,8 +1,8 @@
 ---
 // The "App Highlights" from gky-api as a carousel of pictures. Pressing a picture opens its message in a pop-up.
 // Each picture keeps its own shape and the previous and next pictures show at the sides. The script makes it loop,
-// turns it every 7 seconds (it stops on hover, focus, a pop-up, a hidden tab, the Jeda button or reduced-motion
-// settings) and adds the pop-up and the buttons. Without JavaScript each picture is a link to the image in a swipeable row.
+// turns it every 7 seconds (it stops on hover, focus, a pop-up, a hidden tab or with reduced-motion settings)
+// and adds the pop-up and the dots. Without JavaScript each picture is a link to the image in a swipeable row.
 import { cleanHtml } from '../lib/clean.mjs';
 interface Props { items: { image: string | null; description: string }[] }
 const { items } = Astro.props;
@@ -23,11 +23,8 @@ const label = (html: string, i: number) => {
     ))}
   </div>
   {items.length > 1 && (
-    <div class="carousel-controls js-only">
-      <button type="button" data-prev aria-label="Sebelumnya">‹</button>
-      <span data-count aria-live="polite">1 / {items.length}</span>
-      <button type="button" data-next aria-label="Berikutnya">›</button>
-      <button type="button" class="pause" data-pause>Jeda</button>
+    <div class="carousel-dots js-only" role="group" aria-label="Pilih sorotan">
+      {items.map((_, i) => <button type="button" data-dot={i} aria-label={`Sorotan ${i + 1}`}></button>)}
     </div>
   )}
   <dialog class="message" aria-label="Pesan sorotan">
@@ -75,12 +72,12 @@ const label = (html: string, i: number) => {
     let reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const goTo = (i: number) => track.scrollTo({ left: centerLeft(slides[Math.max(0, Math.min(slides.length - 1, i))]), behavior: reduce ? 'auto' : 'smooth' });
 
-    const count = root.querySelector<HTMLElement>('[data-count]');
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-dot]'));
     let cur = loop ? n : 0;
     const update = () => {
       cur = nearest();
       slides.forEach((s, i) => s.classList.toggle('is-current', i === cur));
-      if (count) count.textContent = `${(cur % n) + 1} / ${n}`;
+      dots.forEach((d, i) => (i === cur % n ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
     };
     // After a move ends, step back into the middle set so the loop never runs out.
     let idle = 0;
@@ -121,33 +118,29 @@ const label = (html: string, i: number) => {
 
     if (!loop) return;
 
-    // Buttons, keys and turning by itself
+    // Dots, keys and turning by itself
     const step = (d: number) => { moved = true; goTo(cur + d); restart(); };
-    root.querySelector('[data-prev]')!.addEventListener('click', () => step(-1));
-    root.querySelector('[data-next]')!.addEventListener('click', () => step(1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => {
+      let delta = i - (cur % n);
+      if (delta > n / 2) delta -= n;
+      if (delta < -n / 2) delta += n;
+      step(delta);
+    }));
     track.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
       if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
     });
     track.addEventListener('pointerdown', () => { moved = true; restart(); });
 
-    let paused = reduce, hover = false, focused = false;
-    const pause = root.querySelector<HTMLButtonElement>('[data-pause]')!;
-    const showPause = () => {
-      pause.textContent = paused ? 'Putar' : 'Jeda';
-      pause.setAttribute('aria-label', paused ? 'Putar sorotan otomatis' : 'Jeda sorotan otomatis');
-      count?.setAttribute('aria-live', paused ? 'polite' : 'off');
-    };
-    pause.addEventListener('click', () => { paused = !paused; showPause(); });
+    let hover = false, focused = false;
     root.addEventListener('mouseenter', () => (hover = true));
     root.addEventListener('mouseleave', () => (hover = false));
     root.addEventListener('focusin', () => (focused = true));
     root.addEventListener('focusout', () => (focused = false));
-    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => { reduce = e.matches; if (reduce) paused = true; showPause(); });
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => (reduce = e.matches));
     let timer = 0;
-    const tick = () => { if (!paused && !hover && !focused && !dialog.open && !document.hidden) goTo(cur + 1); };
+    const tick = () => { if (!reduce && !hover && !focused && !dialog.open && !document.hidden) goTo(cur + 1); };
     function restart() { clearInterval(timer); timer = window.setInterval(tick, INTERVAL); }
-    showPause();
     restart();
   });
 </script>

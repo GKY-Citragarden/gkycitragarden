@@ -69,10 +69,6 @@ table.plain{border-collapse:collapse;width:100%;max-width:640px}
 table.plain th,table.plain td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 table.plain thead th{color:var(--navy)}
 
-.carousel-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px}
-.js .carousel-controls{display:flex}
-.carousel-controls button{min-width:48px;min-height:48px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--navy);font-size:1.5rem;line-height:1;cursor:pointer}
-.carousel-controls button:disabled{opacity:.35;cursor:default}
 .quick{display:flex;flex-wrap:wrap;gap:4px 24px}
 .track:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .slide-open:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
@@ -90,4 +86,8 @@ dialog.message::backdrop{background:rgba(10,25,50,.65)}
 .slide-open{display:block;line-height:0}
 .slide-open img{display:block;height:var(--h);width:auto;max-width:100%;object-fit:contain}
 .is-loop .slide{opacity:.5;transition:opacity .3s} .is-loop .slide.is-current{opacity:1}
-.carousel-controls .pause{min-width:0;padding:0 18px;border-radius:24px;font-size:1rem;font-weight:700}
+.js .carousel-dots{display:flex;justify-content:center;gap:2px;margin-top:8px}
+.carousel-dots button{position:relative;width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer}
+.carousel-dots button::before{content:'';position:absolute;inset:9px;border-radius:50%;background:#b8c3d4;transition:background-color .2s,transform .2s}
+.carousel-dots button[aria-current]::before{background:var(--navy);transform:scale(1.2)}
+.carousel-dots button:focus-visible{outline:3px solid var(--gold);outline-offset:0;border-radius:50%}
