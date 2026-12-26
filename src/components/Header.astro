@@ -9,7 +9,6 @@ const active = (p: string) => current === p || current.startsWith(p);
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Menu utama">
       {NAV.map((n) => <a href={n.path} class={active(n.path) ? 'active' : undefined} aria-current={current === n.path ? 'page' : undefined}>{n.label}</a>)}
-      <a class="btn give" href="/persembahan/">Persembahan</a>
     </nav>
   </div>
 </header>
