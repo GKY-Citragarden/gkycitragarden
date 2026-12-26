@@ -10,7 +10,7 @@ const { items } = Astro.props;
     {items.map((a, i) => (
       <article class="slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} dari ${items.length}`}>
         {a.image && <img src={a.image} alt="" loading={i === 0 ? 'eager' : 'lazy'} />}
-        <div class="slide-text" set:html={cleanHtml(a.description)} />
+        <div class="slide-text" tabindex="0" set:html={cleanHtml(a.description)} />
       </article>
     ))}
   </div>

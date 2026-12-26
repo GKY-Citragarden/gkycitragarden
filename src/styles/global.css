@@ -85,3 +85,8 @@ table.plain thead th{color:var(--navy)}
 .slide:not(:has(img)) .slide-text{font-size:1.3rem;padding:32px clamp(20px,5vw,56px)} .slide:not(:has(img)) a{color:#fff}
 .js .track{scrollbar-width:none} .js .track::-webkit-scrollbar{display:none}
 .track:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.slide-text{white-space:pre-line}
+.slide img{aspect-ratio:16/9;height:auto;max-height:none}
+@media (min-width:800px){.slide img{max-height:none}}
+.slide-text{max-height:340px;overflow-y:auto}
+.slide-text:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
