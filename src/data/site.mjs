@@ -11,6 +11,7 @@ export const SITE = {
   instagram: 'https://www.instagram.com/gky_citra',
   youtube: { url: 'https://www.youtube.com/@GKYCitraGarden' },
   maps: 'https://www.google.com/maps?q=-6.144200,106.714388',
+  mapsEmbed: 'https://www.google.com/maps?q=-6.144200,106.714388&z=17&output=embed',
 };
 
 // Service times from the previous gkycitra.com (December 2026), to be confirmed by the church.

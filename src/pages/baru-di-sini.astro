@@ -12,12 +12,10 @@ import { SITE, SUNDAY_TIMES, SUNDAY_SCHOOL_TIMES, SUNDAY_SCHOOL_ROOM } from '../
     <div class="wrap">
       <h2>Sebelum datang</h2>
       <div class="grid">
-        <Card title="Kapan ibadahnya?">Minggu pukul {SUNDAY_TIMES}. Ibadah berlangsung sekitar [DURASI].</Card>
+        <Card title="Kapan ibadahnya?">Minggu pukul {SUNDAY_TIMES}. Ibadah berlangsung sekitar 90 menit.</Card>
         <Card title="Parkir di mana?">[INFORMASI PARKIR]</Card>
         <Card title="Pakai baju apa?">[SARAN BERPAKAIAN]</Card>
         <Card title="Bagaimana dengan anak?">Sekolah Minggu pukul {SUNDAY_SCHOOL_TIMES} di {SUNDAY_SCHOOL_ROOM}.</Card>
-        <Card title="Apa yang terjadi?">Pujian, doa, pembacaan Alkitab dan khotbah.</Card>
-        <Card title="Siapa yang menyambut?">[TIM PENYAMBUT] dapat Anda temui di [TEMPAT].</Card>
       </div>
     </div>
   </section>
@@ -25,6 +23,7 @@ import { SITE, SUNDAY_TIMES, SUNDAY_SCHOOL_TIMES, SUNDAY_SCHOOL_ROOM } from '../
     <div class="wrap">
       <h2>Lokasi</h2>
       <p>{SITE.address}</p>
+      <iframe class="map" src={SITE.mapsEmbed} title="Peta lokasi GKY Citra Garden" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       <p><a class="btn" href={SITE.maps}>Buka di Google Maps</a></p>
     </div>
   </section>

@@ -107,3 +107,6 @@ dialog.message::backdrop{background:rgba(10,25,50,.65)}
 .sermon-hero .lead{max-width:44ch}
 .sermon-hero .wrap{align-items:center;text-align:center} .sermon-hero .actions{justify-content:center}
 @media (min-width:881px){.sermon-hero{background:linear-gradient(90deg,rgba(20,45,85,.55) 0%,rgba(20,45,85,.92) 50%,rgba(20,45,85,.55) 100%),var(--hero-image) center 55%/cover no-repeat var(--navy)}}
+
+.map{display:block;width:100%;height:380px;border:0;border-radius:6px;margin:16px 0}
+@media (max-width:560px){.map{height:280px}}
