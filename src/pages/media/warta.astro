@@ -4,7 +4,7 @@ import Hero from '../../components/Hero.astro';
 import Card from '../../components/Card.astro';
 import { content } from '../../lib/content';
 import { dateId } from '../../lib/clean.mjs';
-import { SUNDAY_TIMES } from '../../data/site.mjs';
+import { SUNDAY_TIMES, SUNDAY_SCHOOL_TIMES } from '../../data/site.mjs';
 
 const { warta } = await content;
 ---
@@ -23,7 +23,7 @@ const { warta } = await content;
       <h2>Jadwal minggu ini</h2>
       <div class="grid">
         <Card title="Kebaktian Umum">Minggu {SUNDAY_TIMES}</Card>
-        <Card title="Sekolah Minggu">Minggu [JAM]</Card>
+        <Card title="Sekolah Minggu">Minggu {SUNDAY_SCHOOL_TIMES}</Card>
         <Card title="Persekutuan Doa">Rabu 19.30 (doa malam)</Card>
       </div>
     </div>

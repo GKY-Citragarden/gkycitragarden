@@ -5,6 +5,7 @@ These are on the new pages. The old site was inconsistent or looks out of date.
 - [ ] **Senior pastor.** "Hamba Tuhan" names Pdt. Yohanes Adrie Hartopo as Gembala Sidang. "Sejarah" says Pdt. Joni Sugicahyono has led the church since 1 October 2022. Both are on /tentang/.
 - [ ] **Service times** (/ibadah/, footer, home): Sunday 06.30, 08.00, 10.30, 17.00 and City Park 08.30.
 - [ ] **City Park venue:** still Hotel Aston Cengkareng, Ruang Tourmaline?
+- [ ] **Sekolah Minggu:** shown as Sunday 08.00 and 10.30 (given by the site owner). Which room? Is it the same every week?
 - [ ] **Kebaktian 3:** still translated into Mandarin?
 - [ ] **Youth services:** the old history says two on Sunday (08.00 and 10.30, since 2012). Current times?
 - [ ] **Prayer meetings, Komisi Pemuda, Wanita, Kaleb:** days, times and rooms.
