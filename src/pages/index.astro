@@ -39,8 +39,12 @@ const highlights = announcements.filter((a) => a.image).slice(0, 5);
     </div>
   </section>
 
-  <section class="sermon-banner" aria-label="Khotbah" style="--banner-image: url(/banner-khotbah.jpg)">
-    <a class="btn" href={SITE.youtube.url}>Rekaman Khotbah</a>
+  <section class="sermon-banner" aria-labelledby="khotbah-judul" style="--banner-image: url(/banner-khotbah.jpg)">
+    <div class="sermon-card">
+      <h2 id="khotbah-judul">Dengarkan kembali firman-Nya</h2>
+      <p>Belum sempat hadir, atau ingin mengulang pesan minggu lalu? Tonton rekaman khotbah kami kapan saja.</p>
+      <a class="btn gold" href={SITE.youtube.url}>Rekaman Khotbah</a>
+    </div>
   </section>
 
   <section class="soft">

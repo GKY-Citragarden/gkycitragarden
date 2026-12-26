@@ -16,6 +16,7 @@ These are on the new pages. The old site was inconsistent or looks out of date.
 - [ ] **Forms:** the new site asks people to request them by email. Send the current PDF versions if they should be downloadable.
 - [ ] **Berita duka, pernikahan, hamba Tuhan:** the pages are ready and read from the church app. Each row stays hidden until an admin switches it on. Agree who may switch on a notice or a photo, and that the family (or the minister) has agreed first.
 - [ ] **Wilayah list:** the gembala names come from the app's area list. Is that list current?
+- [ ] **Home page wording above "Rekaman Khotbah":** "Dengarkan kembali firman-Nya. Belum sempat hadir, atau ingin mengulang pesan minggu lalu? Tonton rekaman khotbah kami kapan saja." (written by us, not the church) Is it right?
 
 ## Left off the new pages
 

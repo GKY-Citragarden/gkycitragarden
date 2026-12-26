@@ -106,5 +106,5 @@ test('home page: highlights carousel with one labelled slide per item', () => {
 
 test('home page: banner with a Rekaman Khotbah button to the YouTube channel', () => {
   const home = pages.get('/index.html');
-  assert.match(home, /class="sermon-banner"[^>]*>\s*<a class="btn" href="https:\/\/www\.youtube\.com\/[^"]+">Rekaman Khotbah<\/a>/);
+  assert.match(home, /class="sermon-banner"[\s\S]*?<h2[^>]*>[^<]+<\/h2>[\s\S]*?<a class="btn gold" href="https:\/\/www\.youtube\.com\/[^"]+">Rekaman Khotbah<\/a>/);
 });
