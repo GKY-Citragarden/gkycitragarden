@@ -28,6 +28,7 @@ export const DOA = [
 ];
 export const SUNDAY_TIMES = '06.30, 08.00, 10.30 dan 17.00';
 export const SUNDAY_SCHOOL_TIMES = '08.00 dan 10.30';
+export const SUNDAY_YOUTH_TIMES = '08.00 dan 10.30';
 export const SERVICE_TIMES = [`Kebaktian Umum: Minggu ${SUNDAY_TIMES}`, 'City Park: Minggu 08.30', `Sekolah Minggu: Minggu ${SUNDAY_SCHOOL_TIMES}`, 'Doa Malam: Rabu 19.30'];
 
 export const NAV = [

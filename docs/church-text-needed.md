@@ -21,7 +21,6 @@ Each line below is shown on the website with a part in [SQUARE BRACKETS] that st
 ## /komunitas/
 
 - [ ] Komisi Anak → [DESKRIPSI KOMISI ANAK]
-- [ ] Komisi Remaja → Kebaktian remaja: Minggu [JAM]
 - [ ] Komisi Pasutri → [DESKRIPSI KOMISI PASUTRI]
 
 ## /pelayanan/
