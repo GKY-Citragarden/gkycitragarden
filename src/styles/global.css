@@ -92,3 +92,5 @@ dialog.message::backdrop{background:rgba(10,25,50,.65)}
 .is-loop .slide.is-after .slide-open{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpolygon points='28%2C16 18%2C6 18%2C12 4%2C12 4%2C20 18%2C20 18%2C26' fill='%231b3a6b' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 16 16,e-resize}
 .sermon-hero h2{margin:0;color:#fff;font-size:clamp(1.75rem,5vw,2.5rem)}
 .sermon-hero .lead{max-width:44ch}
+.sermon-hero .wrap{align-items:center;text-align:center} .sermon-hero .actions{justify-content:center}
+@media (min-width:881px){.sermon-hero{background:linear-gradient(90deg,rgba(20,45,85,.55) 0%,rgba(20,45,85,.92) 50%,rgba(20,45,85,.55) 100%),var(--hero-image) center 55%/cover no-repeat var(--navy)}}
