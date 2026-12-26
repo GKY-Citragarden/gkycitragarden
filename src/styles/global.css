@@ -90,6 +90,5 @@ dialog.message::backdrop{background:rgba(10,25,50,.65)}
 .is-loop .slide.is-current .slide-open{cursor:pointer}
 .is-loop .slide.is-before .slide-open{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpolygon points='4%2C16 14%2C6 14%2C12 28%2C12 28%2C20 14%2C20 14%2C26' fill='%231b3a6b' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 16 16,w-resize}
 .is-loop .slide.is-after .slide-open{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpolygon points='28%2C16 18%2C6 18%2C12 4%2C12 4%2C20 18%2C20 18%2C26' fill='%231b3a6b' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 16 16,e-resize}
-.sermon-banner{display:flex;justify-content:center;align-items:center;padding:48px 16px;background:var(--banner-image) center/cover no-repeat var(--soft)}
-.sermon-card{max-width:560px;padding:24px 28px;border-radius:8px;background:rgba(20,45,85,.86);color:#fff;text-align:center}
-.sermon-card h2{margin:0 0 8px;color:#fff;font-size:1.5rem} .sermon-card p{margin:0 0 18px}
+.sermon-hero h2{margin:0;color:#fff;font-size:clamp(1.75rem,5vw,2.5rem)}
+.sermon-hero .lead{max-width:44ch}
