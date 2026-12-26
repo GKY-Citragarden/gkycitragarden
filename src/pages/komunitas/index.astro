@@ -2,13 +2,14 @@
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import Card from '../../components/Card.astro';
+import { KOMISI } from '../../data/site.mjs';
 ---
-<Base title="Komunitas" description="Komisi GKY Citra Garden: anak, remaja, pemuda, pasutri, wanita dan kaleb.">
+<Base title="Komunitas" description="Komisi Anak, Remaja, Pemuda, Pasutri, Wanita dan Kaleb di GKY Citra Garden.">
   <Hero kicker="GKY Citra Garden" title="Komunitas" lead="Temukan teman bertumbuh sesuai usia dan tahap kehidupan Anda." />
   <section>
     <div class="wrap">
       <div class="grid">
-        <Card title="Komisi" href="/komunitas/komisi/" link="Lihat komisi">Anak, Remaja, Pemuda, Pasutri, Wanita dan Kaleb.</Card>
+        {KOMISI.map((k) => <Card title={k.nama} href={`/komunitas/${k.id}/`} link="Baca selengkapnya">{k.lead}</Card>)}
       </div>
     </div>
   </section>

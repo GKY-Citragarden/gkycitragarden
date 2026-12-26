@@ -122,16 +122,25 @@ test('Tentang Kami and Pembinaan: each section is its own page, listed in a subm
   assert.ok(!pages.get('/tentang/index.html').includes('id="visi"'), 'the overview no longer holds the long sections');
 });
 
-test('Komunitas keeps only Komisi; Pembinaan is its own menu with its own page', () => {
+test('Komunitas: each komisi is its own page in the submenu, no Komisi overview page', async () => {
+  const { KOMISI } = await import('../src/data/site.mjs');
+  const community = NAV.find((n) => n.path === '/komunitas/');
+  assert.deepEqual(community.children.map((c) => c.path), KOMISI.map((k) => `/komunitas/${k.id}/`));
+  assert.equal(KOMISI.length, 6);
+  assert.ok(!community.children.some((c) => c.path === '/komunitas/komisi/'));
+  assert.ok(!pages.has('/komunitas/komisi/index.html'), 'the single Komisi page is gone');
+  const index = pages.get('/komunitas/index.html');
+  for (const k of KOMISI) {
+    assert.ok(pages.has(`/komunitas/${k.id}/index.html`), k.id);
+    assert.ok(index.includes(`href="/komunitas/${k.id}/"`), `${k.id} is on the Komunitas page`);
+    assert.match(pages.get(`/komunitas/${k.id}/index.html`), new RegExp(`<h1[^>]*>${k.nama}</h1>`));
+  }
+});
+
+test('Pembinaan follows Komunitas and moved its three pages out of /komunitas/', () => {
   const labels = NAV.map((n) => n.label);
   assert.ok(labels.indexOf('Pembinaan') === labels.indexOf('Komunitas') + 1, 'Pembinaan follows Komunitas');
-  assert.ok(!NAV.find((n) => n.path === '/komunitas/').children, 'Komunitas has no submenu left');
-  const community = pages.get('/komunitas/index.html');
-  assert.ok(community.includes('href="/komunitas/komisi/"'));
-  for (const gone of ['perwilayahan', 'pembinaan', 'perpustakaan']) {
-    assert.ok(!pages.has(`/komunitas/${gone}/index.html`), `/komunitas/${gone}/ moved to /pembinaan/`);
-    assert.ok(!community.includes(`/komunitas/${gone}/`));
-  }
+  for (const gone of ['perwilayahan', 'pembinaan', 'perpustakaan']) assert.ok(!pages.has(`/komunitas/${gone}/index.html`), gone);
   const landing = pages.get('/pembinaan/index.html');
   for (const c of NAV.find((n) => n.path === '/pembinaan/').children) assert.ok(landing.includes(`href="${c.path}"`), c.path);
 });

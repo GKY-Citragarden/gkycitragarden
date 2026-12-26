@@ -13,10 +13,13 @@ Each line below is shown on the website with a part in [SQUARE BRACKETS] that st
 - [ ] Pakai baju apa? → [SARAN BERPAKAIAN]
 - [ ] Siapa yang menyambut? → [TIM PENYAMBUT] dapat Anda temui di [TEMPAT].
 
-## /komunitas/
+## /komunitas/anak/
 
-- [ ] Komisi Anak → [DESKRIPSI KOMISI ANAK]
-- [ ] Komisi Pasutri → [DESKRIPSI KOMISI PASUTRI]
+- [ ] [DESKRIPSI KOMISI ANAK]
+
+## /komunitas/pasutri/
+
+- [ ] [DESKRIPSI KOMISI PASUTRI]
 
 ## /pelayanan/
 
