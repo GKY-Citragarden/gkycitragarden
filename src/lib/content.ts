@@ -1,6 +1,7 @@
 // Dynamic content, read once at build time. With GKY_LIVE=1 each item comes from gky-api and falls back to
 // data/fixtures/ if that item fails; otherwise it is the fixture. Sermons come from the YouTube channel feed.
 import { SITE } from '../data/site.mjs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseSermons, withRetry } from './youtube.mjs';
 import wartaFixture from '../../data/fixtures/warta.json';
 import devotionalFixture from '../../data/fixtures/devotional.json';
@@ -65,15 +66,42 @@ export type Minister = { id: number; name: string; role: string; bio: string; ph
 export type Area = { id: number; name: string; gembala: string };
 export type Sermon = { id: string; title: string; date: string };
 
+// The feed often answers 503 for a while. It is tried up to six times, alternating between the channel feed and the
+// uploads-playlist feed. When GKY_CACHE_DIR is set (CI keeps that folder between runs) the last good list is saved
+// there, and used if every attempt fails.
+const feeds = [`channel_id=${SITE.youtube.channelId}`, `playlist_id=UU${SITE.youtube.channelId.slice(2)}`];
+
 async function youtubeSermons(): Promise<Sermon[]> {
-  return withRetry(async (attempt) => {
-    if (attempt > 1) console.warn(`  content sermons: trying the YouTube feed again (${attempt})`);
-    const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${SITE.youtube.channelId}`, {
-      signal: AbortSignal.timeout(20_000),
-    });
-    if (!res.ok) throw new Error(`YouTube feed HTTP ${res.status}`);
-    return parseSermons(await res.text());
-  });
+  const cache = process.env.GKY_CACHE_DIR ? `${process.env.GKY_CACHE_DIR}/sermons.json` : null;
+  try {
+    const list = await withRetry(
+      async (attempt) => {
+        if (attempt > 1) console.warn(`  content sermons: trying the YouTube feed again (${attempt})`);
+        const res = await fetch(`https://www.youtube.com/feeds/videos.xml?${feeds[(attempt - 1) % feeds.length]}`, {
+          signal: AbortSignal.timeout(20_000),
+        });
+        if (!res.ok) throw new Error(`YouTube feed HTTP ${res.status}`);
+        return parseSermons(await res.text());
+      },
+      { tries: 6, delayMs: 3000 },
+    );
+    if (cache) {
+      mkdirSync(process.env.GKY_CACHE_DIR!, { recursive: true });
+      writeFileSync(cache, JSON.stringify(list));
+    }
+    return list;
+  } catch (e) {
+    if (cache) {
+      try {
+        const saved = JSON.parse(readFileSync(cache, 'utf8')) as Sermon[];
+        console.warn(`  content sermons: YouTube did not answer (${(e as Error).message}); using the list saved from the last good build`);
+        return saved;
+      } catch {
+        /* nothing saved yet */
+      }
+    }
+    throw e;
+  }
 }
 
 export const content = (async () => ({

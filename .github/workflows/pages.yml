@@ -29,6 +29,11 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci
+      - uses: actions/cache@v4 # keeps the last good sermon list for when YouTube does not answer
+        with:
+          path: .cache
+          key: sermons-${{ github.run_id }}
+          restore-keys: sermons-
       - run: npm test
       - id: pages
         uses: actions/configure-pages@v5
@@ -37,6 +42,7 @@ jobs:
           GKY_SITE_URL: ${{ steps.pages.outputs.origin }}
           GKY_BASE: ${{ steps.pages.outputs.base_path }}/
           GKY_NOINDEX: '1' # test site: ask search engines not to list it
+          GKY_CACHE_DIR: .cache
           GKY_STRICT: '1' # if gky-api fails, keep the last published site instead of showing sample text
       - uses: actions/upload-pages-artifact@v3
         with:
