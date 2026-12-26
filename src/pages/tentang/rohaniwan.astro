@@ -1,0 +1,30 @@
+---
+// The list comes from gky-api (ministers), read when the site is built. Nothing is typed here.
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import { content } from '../../lib/content';
+import { safeUrl } from '../../lib/notices.mjs';
+
+const { ministers } = await content;
+---
+<Base title="Rohaniwan" description="Para rohaniwan yang melayani di GKY Citra Garden.">
+  <Hero kicker="Tentang Kami" title="Rohaniwan" lead="Mereka yang menggembalakan dan melayani jemaat." />
+  <section>
+    <div class="wrap">
+      {ministers.length > 0
+        ? <div class="people">{ministers.map((m) => (
+            <article class="person">
+              {safeUrl(m.photo_url ?? '')
+                ? <img class="portrait" src={safeUrl(m.photo_url ?? '')!} alt={`Foto ${m.name}`} loading="lazy" width="160" height="200" />
+                : <div class="portrait" aria-hidden="true"></div>}
+              <div class="person-text">
+                <h2>{m.name}</h2>
+                <p class="role">{m.role}</p>
+                {m.bio && <p>{m.bio}</p>}
+              </div>
+            </article>
+          ))}</div>
+        : <p>Daftar rohaniwan akan tersedia di sini.</p>}
+    </div>
+  </section>
+</Base>

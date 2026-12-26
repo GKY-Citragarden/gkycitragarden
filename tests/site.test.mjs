@@ -90,7 +90,7 @@ test('the community pages are built, linked and keep their content out of the bu
   }
   assert.ok(pages.get('/media/index.html').includes('href="/media/berita-duka/"'));
   assert.ok(pages.get('/media/index.html').includes('href="/media/pernikahan/"'));
-  assert.ok(pages.has(fileFor('/tentang/hamba-tuhan/')));
+  assert.ok(pages.has(fileFor('/tentang/rohaniwan/')));
 });
 
 test('home page: highlights carousel with one labelled slide per item', () => {
@@ -107,4 +107,40 @@ test('home page: highlights carousel with one labelled slide per item', () => {
 test('home page: banner with a Rekaman Khotbah button to the YouTube channel', () => {
   const home = pages.get('/index.html');
   assert.match(home, /class="hero hero-photo sermon-hero"[\s\S]*?<h2[^>]*>[^<]+<\/h2>[\s\S]*?<a class="btn gold" href="https:\/\/www\.youtube\.com\/[^"]+">Rekaman Khotbah<\/a>/);
+});
+
+test('Tentang Kami and Pembinaan: each section is its own page, listed in a submenu', () => {
+  const about = NAV.find((n) => n.path === '/tentang/');
+  assert.ok(about.children.length >= 6);
+  const home = pages.get('/index.html');
+  const pembinaan = NAV.find((n) => n.path === '/pembinaan/');
+  assert.equal(pembinaan.children.length, 3);
+  for (const c of [...about.children, ...pembinaan.children]) {
+    assert.ok(pages.has(fileFor(c.path)), c.path);
+    assert.ok(home.includes(`<a href="${c.path}"`), `${c.path} is in the submenu`);
+  }
+  assert.ok(!pages.get('/tentang/index.html').includes('id="visi"'), 'the overview no longer holds the long sections');
+});
+
+test('Komunitas: each komisi is its own page in the submenu, no Komisi overview page', async () => {
+  const { KOMISI } = await import('../src/data/site.mjs');
+  const community = NAV.find((n) => n.path === '/komunitas/');
+  assert.deepEqual(community.children.map((c) => c.path), KOMISI.map((k) => `/komunitas/${k.id}/`));
+  assert.equal(KOMISI.length, 6);
+  assert.ok(!community.children.some((c) => c.path === '/komunitas/komisi/'));
+  assert.ok(!pages.has('/komunitas/komisi/index.html'), 'the single Komisi page is gone');
+  const index = pages.get('/komunitas/index.html');
+  for (const k of KOMISI) {
+    assert.ok(pages.has(`/komunitas/${k.id}/index.html`), k.id);
+    assert.ok(index.includes(`href="/komunitas/${k.id}/"`), `${k.id} is on the Komunitas page`);
+    assert.match(pages.get(`/komunitas/${k.id}/index.html`), new RegExp(`<h1[^>]*>${k.nama}</h1>`));
+  }
+});
+
+test('Pembinaan follows Komunitas and moved its three pages out of /komunitas/', () => {
+  const labels = NAV.map((n) => n.label);
+  assert.ok(labels.indexOf('Pembinaan') === labels.indexOf('Komunitas') + 1, 'Pembinaan follows Komunitas');
+  for (const gone of ['perwilayahan', 'pembinaan', 'perpustakaan']) assert.ok(!pages.has(`/komunitas/${gone}/index.html`), gone);
+  const landing = pages.get('/pembinaan/index.html');
+  for (const c of NAV.find((n) => n.path === '/pembinaan/').children) assert.ok(landing.includes(`href="${c.path}"`), c.path);
 });

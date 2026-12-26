@@ -1,0 +1,22 @@
+---
+// Text taken from the previous gkycitra.com. To be checked by the church.
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Card from '../../components/Card.astro';
+import iman from '../../data/iman.json';
+---
+<Base title="Visi & Misi" description="Panggilan, visi dan misi GKY Citra Garden.">
+  <Hero kicker="Tentang Kami" title="Visi & Misi" lead="Untuk apa gereja ini dipanggil." />
+  <section>
+    <div class="wrap prose">
+      <p>{iman.panggilan}</p>
+      <h2>Visi</h2>
+      <p>{iman.visi}</p>
+      <h2>Misi</h2>
+      <p>{iman.misiIntro}</p>
+      <div class="grid">
+        {iman.misi.map((m) => <Card title={m.judul}>{m.isi} {m.wujud}</Card>)}
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import { SITE } from '../../data/site.mjs';
+
+const formulir = ['Baptisan anak', 'Baptisan dewasa', 'Sidi', 'Atestasi masuk', 'Mutasi masuk', 'Bimbingan pranikah', 'Pemberkatan dan pembaharuan nikah'];
+---
+<Base title="Pembinaan Warga Gereja" description="Menjadi anggota jemaat, katekisasi, atestasi dan formulir GKY Citra Garden.">
+  <Hero kicker="Pembinaan" title="Pembinaan Warga Gereja" lead="Bertumbuh dan menjadi bagian dari jemaat." />
+  <section>
+    <div class="wrap prose">
+      <h2>Pembinaan warga gereja</h2>
+      <h3>Menjadi anggota jemaat</h3>
+      <p>Setelah beribadah di GKY Citra Garden selama 6 bulan, Anda dapat mengajukan diri menjadi jemaat.</p>
+      <ul>
+        <li><strong>Katekisasi</strong>: bagi yang belum dibaptis dewasa. Kelas diadakan dua kali setahun, sekitar Februari sampai Mei (baptisan Juni) dan Agustus sampai November (baptisan Desember).</li>
+        <li><strong>Atestasi</strong>: bagi yang sudah dibaptis dewasa di gereja sealiran. Dari aliran lain dapat diterima setelah mengikuti beberapa pertemuan bimbingan.</li>
+      </ul>
+      <h3>Formulir</h3>
+      <p>Tersedia formulir untuk:</p>
+      <ul>{formulir.map((f) => <li>{f}</li>)}</ul>
+      <p>Mintalah formulir melalui <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, lalu kirimkan kembali beserta dokumen yang diminta ke alamat yang sama.</p>
+    </div>
+  </section>
+
+</Base>

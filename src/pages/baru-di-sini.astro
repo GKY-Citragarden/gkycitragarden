@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Card from '../components/Card.astro';
-import { SITE, SUNDAY_TIMES, SUNDAY_SCHOOL_TIMES } from '../data/site.mjs';
+import { SITE, SUNDAY_TIMES, SUNDAY_SCHOOL_TIMES, SUNDAY_SCHOOL_ROOM } from '../data/site.mjs';
 ---
 <Base title="Baru di Sini?" description="Informasi untuk pengunjung pertama GKY Citra Garden: jadwal, lokasi, parkir dan Sekolah Minggu.">
   <Hero kicker="Untuk pengunjung pertama" title="Baru di sini?" lead="Kami senang Anda ingin datang. Inilah yang perlu Anda ketahui sebelum berkunjung.">
@@ -15,7 +15,7 @@ import { SITE, SUNDAY_TIMES, SUNDAY_SCHOOL_TIMES } from '../data/site.mjs';
         <Card title="Kapan ibadahnya?">Minggu pukul {SUNDAY_TIMES}. Ibadah berlangsung sekitar [DURASI].</Card>
         <Card title="Parkir di mana?">[INFORMASI PARKIR]</Card>
         <Card title="Pakai baju apa?">[SARAN BERPAKAIAN]</Card>
-        <Card title="Bagaimana dengan anak?">Sekolah Minggu pukul {SUNDAY_SCHOOL_TIMES} di [RUANG].</Card>
+        <Card title="Bagaimana dengan anak?">Sekolah Minggu pukul {SUNDAY_SCHOOL_TIMES} di {SUNDAY_SCHOOL_ROOM}.</Card>
         <Card title="Apa yang terjadi?">Pujian, doa, pembacaan Alkitab dan khotbah.</Card>
         <Card title="Siapa yang menyambut?">[TIM PENYAMBUT] dapat Anda temui di [TEMPAT].</Card>
       </div>

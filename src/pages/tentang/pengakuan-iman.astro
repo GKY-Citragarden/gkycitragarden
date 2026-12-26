@@ -1,0 +1,16 @@
+---
+// Text taken from the previous gkycitra.com. To be checked by the church.
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import iman from '../../data/iman.json';
+---
+<Base title="Pengakuan Iman" description="Dasar dan pengakuan iman GKY Citra Garden.">
+  <Hero kicker="Tentang Kami" title="Pengakuan Iman" lead="Apa yang kami percayai." />
+  <section>
+    <div class="wrap prose">
+      {iman.dasar.map((p) => <p>{p}</p>)}
+      <p>{iman.pernyataanIntro}</p>
+      <ol>{iman.pernyataan.map((p) => <li>{p}</li>)}</ol>
+    </div>
+  </section>
+</Base>

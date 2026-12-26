@@ -1,0 +1,16 @@
+---
+// Names taken from the previous gkycitra.com. To be checked by the church.
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+
+const majelis = ['Rizal Matulatan (Ketua)', 'Husin Hartono (Keuangan)', 'Inderawati Wong (Notulis)', 'Fadlin Fahrudin (Bidang Ibadah)', 'Wawan K. (Bidang Persekutuan)', 'Marianto (Bidang Pembinaan)', 'Su Han (Bidang Pekabaran Injil)', 'Anna Salim (Bidang Pelayanan Sosial)', 'Harjono Hengky (Bidang Sarana dan Prasarana)', 'Mariaty AS (Bendahara)'];
+---
+<Base title="Majelis" description="Majelis (penatua) GKY Citra Garden.">
+  <Hero kicker="Tentang Kami" title="Majelis" lead="Para penatua yang memimpin dan menjaga jemaat." />
+  <section>
+    <div class="wrap prose">
+      <h2>Majelis (Penatua)</h2>
+      <ul>{majelis.map((n) => <li>{n}</li>)}</ul>
+    </div>
+  </section>
+</Base>

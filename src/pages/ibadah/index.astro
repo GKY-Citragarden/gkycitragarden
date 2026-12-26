@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import Jump from '../../components/Jump.astro';
 import Card from '../../components/Card.astro';
-import { SITE, KEBAKTIAN, DOA, SUNDAY_SCHOOL_TIMES } from '../../data/site.mjs';
+import { SITE, KEBAKTIAN, DOA, SUNDAY_SCHOOL_TIMES, SUNDAY_SCHOOL_ROOM } from '../../data/site.mjs';
 ---
 <Base title="Ibadah" description="Jadwal kebaktian umum, persekutuan doa, sakramen, musik dan siaran ibadah GKY Citra Garden.">
   <Hero kicker="GKY Citra Garden" title="Ibadah" lead="Lima kebaktian umum setiap hari Minggu, dan persekutuan doa sepanjang minggu." />
@@ -23,8 +23,8 @@ import { SITE, KEBAKTIAN, DOA, SUNDAY_SCHOOL_TIMES } from '../../data/site.mjs';
   <section class="soft" id="sekolah-minggu">
     <div class="wrap">
       <h2>Sekolah Minggu</h2>
-      <p>Sekolah Minggu diadakan setiap hari Minggu pukul {SUNDAY_SCHOOL_TIMES} di [RUANG].</p>
-      <p><a class="link" href="/komunitas/#anak">Komisi Anak</a></p>
+      <p>Sekolah Minggu diadakan setiap hari Minggu pukul {SUNDAY_SCHOOL_TIMES} di {SUNDAY_SCHOOL_ROOM}.</p>
+      <p><a class="link" href="/komunitas/anak/">Komisi Anak</a></p>
     </div>
   </section>
 
@@ -41,7 +41,7 @@ import { SITE, KEBAKTIAN, DOA, SUNDAY_SCHOOL_TIMES } from '../../data/site.mjs';
   <section class="soft" id="sakramen">
     <div class="wrap">
       <h2>Sakramen dan ibadah khusus</h2>
-      <p>Untuk baptisan anak, baptisan dewasa, sidi dan pemberkatan nikah, lihat <a href="/komunitas/#pembinaan">Pembinaan warga gereja</a>.</p>
+      <p>Untuk baptisan anak, baptisan dewasa, sidi dan pemberkatan nikah, lihat <a href="/pembinaan/warga-gereja/">Pembinaan warga gereja</a>.</p>
     </div>
   </section>
 

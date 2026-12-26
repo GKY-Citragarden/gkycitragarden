@@ -8,7 +8,12 @@ const active = (p: string) => current === p || current.startsWith(p);
     <a class="brand" href="/" aria-label="GKY Citra Garden, ke beranda"><img src="/logo.png" srcset="/logo.png 1x, /logo@2x.png 2x" width="43" height="64" alt="GKY Citra Garden" /></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Menu utama">
-      {NAV.map((n) => <a href={n.path} class={active(n.path) ? 'active' : undefined} aria-current={current === n.path ? 'page' : undefined}>{n.label}</a>)}
+      {NAV.map((n) => n.children
+        ? <div class="has-sub">
+            <a href={n.path} class={active(n.path) ? 'active' : undefined} aria-current={current === n.path ? 'page' : undefined}>{n.label}</a>
+            <ul class="sub">{n.children.map((c) => <li><a href={c.path} aria-current={current === c.path ? 'page' : undefined}>{c.label}</a></li>)}</ul>
+          </div>
+        : <a href={n.path} class={active(n.path) ? 'active' : undefined} aria-current={current === n.path ? 'page' : undefined}>{n.label}</a>)}
     </nav>
   </div>
 </header>

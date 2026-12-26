@@ -16,6 +16,11 @@ p{margin:0 0 1em;max-width:68ch} a{color:var(--navy)} a:hover{color:var(--red)}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px}
 nav a:not(.btn){display:inline-flex;align-items:center;min-height:44px;text-decoration:none;border-bottom:3px solid transparent}
 nav a.active{font-weight:700;border-bottom-color:var(--gold)}
+.has-sub{position:relative}
+.sub{display:none;position:absolute;left:0;top:100%;z-index:20;min-width:240px;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);box-shadow:0 8px 20px rgba(20,45,85,.15)}
+.has-sub:hover .sub,.has-sub:focus-within .sub{display:block}
+.sub a:not(.btn){display:flex;min-height:44px;padding:0 18px;border-bottom:0;white-space:nowrap}
+.sub a:hover,.sub a[aria-current]{background:var(--soft);font-weight:700}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:4px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none}
 .btn:hover{color:#fff;background:#163258}
 .btn.give{background:var(--red)} .btn.give:hover{background:#8a1c23;color:#fff}
@@ -45,6 +50,8 @@ section{padding:44px 0} section.hero{padding:56px 0} .soft{background:var(--soft
   .js nav.open{display:flex}
   .js nav a:not(.btn){min-height:48px;border-bottom:1px solid var(--line)}
   .js nav a.active{box-shadow:inset 4px 0 0 var(--gold);padding-left:12px}
+  .js .sub{display:block;position:static;min-width:0;padding:0;border:0;box-shadow:none;background:var(--soft)}
+  .js .sub a:not(.btn){min-height:44px;padding-left:32px;border-bottom:1px solid var(--line);white-space:normal}
   nav .btn{justify-content:center;margin-top:12px}
   .brand img{height:48px}
   section{padding:36px 0} section.hero{padding:44px 0}
@@ -61,6 +68,12 @@ section{padding:44px 0} section.hero{padding:56px 0} .soft{background:var(--soft
 
 .js-only{display:none} .js .js-only{display:block}
 .avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;background:var(--soft);border:1px solid var(--line)}
+.people{display:grid;gap:28px;max-width:860px}
+.person{display:flex;gap:24px;align-items:flex-start;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.person:last-child{border-bottom:0}
+.portrait{flex:0 0 160px;width:160px;height:200px;object-fit:cover;border-radius:6px;background:var(--soft);border:1px solid var(--line)}
+.person-text{flex:1;min-width:0} .person-text h2{margin:0 0 4px;font-size:1.4rem} .person-text .role{margin:0 0 10px;font-weight:700;color:var(--red)} .person-text p{max-width:none}
+@media (max-width:560px){.person{gap:14px}.portrait{flex-basis:96px;width:96px;height:120px}}
 .notice h3{margin:0 0 6px;color:var(--navy)} .notice .avatar{margin:6px 0} .notice p{margin:4px 0}
 table.plain{border-collapse:collapse;width:100%;max-width:640px}
 table.plain th,table.plain td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
