@@ -23,6 +23,7 @@ test('internal links and #anchors resolve', () => {
     for (const [, href] of html.matchAll(/<a [^>]*href="([^"]+)"/g)) {
       if (/^(https?:|mailto:|tel:)/.test(href)) continue;
       const [target, frag] = href.split('#');
+      if (/\.[a-z0-9]+$/i.test(target)) { if (!existsSync(join(dist, target))) bad.push(`${page} -> ${href}`); continue; }
       const targetPage = target ? fileFor(target) : page;
       const doc = pages.get(targetPage);
       if (!doc) bad.push(`${page} -> ${href}`);
@@ -97,4 +98,6 @@ test('home page: highlights carousel with one labelled slide per item', () => {
   assert.ok(home.includes('data-carousel'));
   assert.equal((home.match(/aria-roledescription="slide"/g) ?? []).length, 3);
   assert.ok(!home.includes('>Pengumuman<'), 'announcements are not listed twice');
+  assert.equal((home.match(/data-open="/g) ?? []).length, 3, 'every picture opens its message');
+  assert.ok(home.includes('<dialog'));
 });

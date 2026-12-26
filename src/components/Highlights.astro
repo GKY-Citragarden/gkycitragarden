@@ -1,31 +1,63 @@
 ---
-// The "App Highlights" from gky-api as a carousel. Without JavaScript it is a row the visitor can swipe or scroll;
-// the script adds the previous/next buttons and the counter. It does not move by itself.
+// The "App Highlights" from gky-api as a carousel of pictures. Pressing a picture opens its message in a pop-up.
+// Without JavaScript each picture is a link to the image and the row can be swiped; the script adds the pop-up,
+// the previous/next buttons and the counter. It does not move by itself.
 import { cleanHtml } from '../lib/clean.mjs';
 interface Props { items: { image: string | null; description: string }[] }
 const { items } = Astro.props;
+const label = (html: string, i: number) => {
+  const text = cleanHtml(html).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90);
+  return `Sorotan ${i + 1} dari ${items.length}${text ? `: ${text}` : ''}. Buka pesan`;
+};
 ---
 <div class="carousel" data-carousel>
   <div class="track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Sorotan">
     {items.map((a, i) => (
       <article class="slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} dari ${items.length}`}>
-        {a.image && <img src={a.image} alt="" loading={i === 0 ? 'eager' : 'lazy'} />}
-        <div class="slide-text" tabindex="0" set:html={cleanHtml(a.description)} />
+        <a class="slide-open" href={a.image!} data-open={i} aria-label={label(a.description, i)}>
+          <img src={a.image!} alt="" loading={i === 0 ? 'eager' : 'lazy'} />
+        </a>
+        <template data-message set:html={cleanHtml(a.description)} />
       </article>
     ))}
   </div>
   {items.length > 1 && (
-    <div class="carousel-controls js-only" data-controls>
+    <div class="carousel-controls js-only">
       <button type="button" data-prev aria-label="Sebelumnya">‹</button>
       <span data-count aria-live="polite">1 / {items.length}</span>
       <button type="button" data-next aria-label="Berikutnya">›</button>
     </div>
   )}
+  <dialog class="message" aria-label="Pesan sorotan">
+    <button type="button" class="message-close" data-close>Tutup</button>
+    <div class="message-body"></div>
+  </dialog>
 </div>
 <script>
   document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
     const track = root.querySelector<HTMLElement>('.track')!;
     const slides = track.querySelectorAll<HTMLElement>('.slide');
+    const dialog = root.querySelector<HTMLDialogElement>('dialog')!;
+    const body = dialog.querySelector<HTMLElement>('.message-body')!;
+
+    // The pop-up
+    let opener: HTMLElement | null = null;
+    root.querySelectorAll<HTMLAnchorElement>('[data-open]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        opener = a;
+        const tpl = a.closest('.slide')!.querySelector<HTMLTemplateElement>('template[data-message]')!;
+        body.replaceChildren(tpl.content.cloneNode(true));
+        if (!body.textContent!.trim()) body.textContent = 'Tidak ada pesan untuk sorotan ini.';
+        dialog.showModal();
+        body.scrollTop = 0;
+      });
+    });
+    dialog.addEventListener('close', () => opener?.focus());
+    dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+    // The buttons and counter
     const count = root.querySelector<HTMLElement>('[data-count]');
     const prev = root.querySelector<HTMLButtonElement>('[data-prev]');
     const next = root.querySelector<HTMLButtonElement>('[data-next]');

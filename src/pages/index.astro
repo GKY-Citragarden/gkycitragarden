@@ -8,6 +8,8 @@ import { SITE, SUNDAY_TIMES } from '../data/site.mjs';
 import { dateId } from '../lib/clean.mjs';
 
 const { warta, devotional, announcements, sermons } = await content;
+// The five newest highlights that have a picture (gky-api lists newest first).
+const highlights = announcements.filter((a) => a.image).slice(0, 5);
 ---
 <Base title="GKY Citra Garden" description="Gereja Kristus Yesus Citra Garden, Jakarta Barat. Jadwal ibadah, warta jemaat, renungan dan pelayanan.">
   <Hero kicker="Ceritakan, Gemakan, Damai-Nya" title="Mengasihi Gereja-Nya" lead={`Selamat datang di GKY Citra Garden. Ibadah Minggu pukul ${SUNDAY_TIMES} di Citra Garden II, Jakarta Barat.`}>
@@ -17,11 +19,11 @@ const { warta, devotional, announcements, sermons } = await content;
 
   <section>
     <div class="wrap">
-      {announcements.length > 0
+      {highlights.length > 0
         ? (
           <>
             <h2>Sorotan</h2>
-            <Highlights items={announcements} />
+            <Highlights items={highlights} />
           </>
         )
         : (
