@@ -68,6 +68,12 @@ section{padding:44px 0} section.hero{padding:56px 0} .soft{background:var(--soft
 
 .js-only{display:none} .js .js-only{display:block}
 .avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;background:var(--soft);border:1px solid var(--line)}
+.people{display:grid;gap:28px;max-width:860px}
+.person{display:flex;gap:24px;align-items:flex-start;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.person:last-child{border-bottom:0}
+.portrait{flex:0 0 160px;width:160px;height:200px;object-fit:cover;border-radius:6px;background:var(--soft);border:1px solid var(--line)}
+.person-text{flex:1;min-width:0} .person-text h2{margin:0 0 4px;font-size:1.4rem} .person-text .role{margin:0 0 10px;font-weight:700;color:var(--red)} .person-text p{max-width:none}
+@media (max-width:560px){.person{gap:14px}.portrait{flex-basis:96px;width:96px;height:120px}}
 .notice h3{margin:0 0 6px;color:var(--navy)} .notice .avatar{margin:6px 0} .notice p{margin:4px 0}
 table.plain{border-collapse:collapse;width:100%;max-width:640px}
 table.plain th,table.plain td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}

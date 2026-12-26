@@ -11,12 +11,7 @@ Each line below is shown on the website with a part in [SQUARE BRACKETS] that st
 - [ ] Kapan ibadahnya? → Minggu pukul 06.30, 08.00, 10.30 dan 17.00. Ibadah berlangsung sekitar [DURASI].
 - [ ] Parkir di mana? → [INFORMASI PARKIR]
 - [ ] Pakai baju apa? → [SARAN BERPAKAIAN]
-- [ ] Bagaimana dengan anak? → Sekolah Minggu pukul 08.00 dan 10.30 di [RUANG].
 - [ ] Siapa yang menyambut? → [TIM PENYAMBUT] dapat Anda temui di [TEMPAT].
-
-## /ibadah/
-
-- [ ] Sekolah Minggu → Sekolah Minggu diadakan setiap hari Minggu pukul 08.00 dan 10.30 di [RUANG].
 
 ## /komunitas/
 

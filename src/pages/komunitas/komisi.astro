@@ -1,0 +1,31 @@
+---
+// Text taken from the previous gkycitra.com (December 2026). To be checked by the church.
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Jump from '../../components/Jump.astro';
+import { SUNDAY_YOUTH_TIMES } from '../../data/site.mjs';
+
+const komisi = [
+  { id: 'anak', nama: 'Komisi Anak', isi: ['[DESKRIPSI KOMISI ANAK]'] },
+  { id: 'remaja', nama: 'Komisi Remaja', jadwal: `Kebaktian remaja: Minggu ${SUNDAY_YOUTH_TIMES}`, isi: ['Untuk remaja usia SMP sampai SMA (12 sampai 17 tahun). Remaja belajar, dilatih dan bertumbuh lewat pelayanan di Kebaktian Remaja, retret, camping, seminar, olahraga dan berbagai kegiatan bersama.'] },
+  { id: 'pemuda', nama: 'Komisi Pemuda', jadwal: 'Setiap Sabtu, 17.00 sampai 19.00', isi: ['Komunitas untuk mahasiswa dan pemuda yang sudah bekerja dan belum menikah. Selain persekutuan rutin, ada retret, kelas pranikah, seminar, pelayanan sosial dan misi, serta olahraga.'] },
+  { id: 'pasutri', nama: 'Komisi Pasutri', isi: ['[DESKRIPSI KOMISI PASUTRI]'] },
+  { id: 'wanita', nama: 'Komisi Wanita', jadwal: 'Setiap Jumat, 10.30 sampai 12.00, Ruang Serbaguna lantai 1', isi: ['Memperlengkapi para ibu dan wanita agar menjadi teladan di keluarga, gereja dan lingkungannya, lewat persekutuan dengan tema yang praktis dan berguna. Ada juga Paduan Suara Sharon.'] },
+  { id: 'kaleb', nama: 'Komisi Kaleb', jadwal: 'Setiap Kamis, 10.30, Ruang Serbaguna lantai 1 (bahasa Mandarin)', isi: ['Membina iman jemaat lanjut usia (55 tahun ke atas) agar hidup penuh sukacita dan tetap melayani. Ada senam khusus dan Paduan Suara Kaleb.'] },
+];
+---
+<Base title="Komisi" description="Komisi Anak, Remaja, Pemuda, Pasutri, Wanita dan Kaleb di GKY Citra Garden.">
+  <Hero kicker="Komunitas" title="Komisi" lead="Teman bertumbuh sesuai usia dan tahap kehidupan." />
+  <Jump items={[['anak', 'Anak'], ['remaja', 'Remaja'], ['pemuda', 'Pemuda'], ['pasutri', 'Pasutri'], ['wanita', 'Wanita'], ['kaleb', 'Kaleb']]} />
+
+  {komisi.map((k, i) => (
+    <section id={k.id} class={i % 2 ? 'soft' : undefined}>
+      <div class="wrap">
+        <h2>{k.nama}</h2>
+        {k.jadwal && <p><strong>{k.jadwal}</strong></p>}
+        {k.isi.map((p) => <p>{p}</p>)}
+      </div>
+    </section>
+  ))}
+
+</Base>

@@ -12,13 +12,17 @@ const { ministers } = await content;
   <section>
     <div class="wrap">
       {ministers.length > 0
-        ? <div class="grid">{ministers.map((m) => (
-            <div class="card">
-              {safeUrl(m.photo_url ?? '') && <img class="avatar" src={safeUrl(m.photo_url ?? '')!} alt={`Foto ${m.name}`} loading="lazy" width="96" height="96" />}
-              <h3>{m.name}</h3>
-              <p><strong>{m.role}</strong></p>
-              {m.bio && <p>{m.bio}</p>}
-            </div>
+        ? <div class="people">{ministers.map((m) => (
+            <article class="person">
+              {safeUrl(m.photo_url ?? '')
+                ? <img class="portrait" src={safeUrl(m.photo_url ?? '')!} alt={`Foto ${m.name}`} loading="lazy" width="160" height="200" />
+                : <div class="portrait" aria-hidden="true"></div>}
+              <div class="person-text">
+                <h2>{m.name}</h2>
+                <p class="role">{m.role}</p>
+                {m.bio && <p>{m.bio}</p>}
+              </div>
+            </article>
           ))}</div>
         : <p>Daftar rohaniwan akan tersedia di sini.</p>}
     </div>

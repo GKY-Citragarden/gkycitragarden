@@ -109,11 +109,13 @@ test('home page: banner with a Rekaman Khotbah button to the YouTube channel', (
   assert.match(home, /class="hero hero-photo sermon-hero"[\s\S]*?<h2[^>]*>[^<]+<\/h2>[\s\S]*?<a class="btn gold" href="https:\/\/www\.youtube\.com\/[^"]+">Rekaman Khotbah<\/a>/);
 });
 
-test('Tentang Kami: each section is its own page, listed in a submenu', () => {
+test('Tentang Kami and Komunitas: each section is its own page, listed in a submenu', () => {
   const about = NAV.find((n) => n.path === '/tentang/');
   assert.ok(about.children.length >= 6);
   const home = pages.get('/index.html');
-  for (const c of about.children) {
+  const community = NAV.find((n) => n.path === '/komunitas/');
+  assert.ok(community.children.length >= 4);
+  for (const c of [...about.children, ...community.children]) {
     assert.ok(pages.has(fileFor(c.path)), c.path);
     assert.ok(home.includes(`<a href="${c.path}"`), `${c.path} is in the submenu`);
   }

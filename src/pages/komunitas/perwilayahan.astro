@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import { content } from '../../lib/content';
+
+const { areas } = await content;
+
+const wilayah = [
+  ['1A', 'Citra Garden 1 dan 1 Ext., Poris, Puri Permata, Taman Royal, Modernland, Cipondoh, Green Lake, Taman Semanan dan sekitarnya'],
+  ['1B', 'Arcadia, Batuceper, Peta, Citra Garden 7, Kalideres, Duta Garden dan sekitarnya'],
+  ['2A', 'Citra Garden 2, Utan Jati dan sekitarnya'],
+  ['2B', 'Daan Mogot Baru'],
+  ['3A dan 5', 'Citra Garden 3, 5, 6, 8, Citra Garden 2 Ext., Golden Palem, Menceng dan sekitarnya'],
+  ['3B', 'Taman Palem, City Resort, Golf Lake, City Garden, City Park, Cengkareng Elok dan sekitarnya'],
+  ['4', 'Taman Surya, Permata Taman Palem, Taman Palem Lestari, Sumur Bor dan sekitarnya'],
+  ['6 (luar)', 'Jemaat di luar wilayah di atas, digembalakan lewat telepon dan media lain'],
+];
+---
+<Base title="Perwilayahan dan KeHati" description="Wilayah, sektor dan kelompok Pemerhati (KeHati) GKY Citra Garden.">
+  <Hero kicker="Komunitas" title="Perwilayahan dan KeHati" lead="Semua orang diperhatikan." />
+  <section>
+    <div class="wrap prose">
+      <h2>Perwilayahan dan KeHati</h2>
+      <p>"Semua orang diperhatikan, tidak ada yang tidak diperhatikan, semua adalah pemerhati." Sejak 2007 jemaat dibagi dalam wilayah, sektor, dan kelompok Pemerhati yang disebut KeHati.</p>
+      <ul>{wilayah.map(([w, d]) => <li><strong>Wilayah {w}</strong>: {d}</li>)}</ul>
+      {areas.length > 0 && (
+        <>
+          <h3>Gembala wilayah</h3>
+          <table class="plain">
+            <thead><tr><th scope="col">Wilayah</th><th scope="col">Gembala</th></tr></thead>
+            <tbody>{areas.map((a) => <tr><th scope="row">{a.name}</th><td>{a.gembala}</td></tr>)}</tbody>
+          </table>
+        </>
+      )}
+    </div>
+  </section>
+
+</Base>
