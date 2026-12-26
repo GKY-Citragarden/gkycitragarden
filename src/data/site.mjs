@@ -9,7 +9,7 @@ export const SITE = {
   whatsapp: 'https://api.whatsapp.com/send?phone=628175453529',
   whatsappLabel: '0817 5453 529',
   instagram: 'https://www.instagram.com/gky_citra',
-  youtube: { url: 'https://www.youtube.com/@GKYCitraGarden', channelId: 'UCiI_mAmrnFCEQjzGmGdxY9w' },
+  youtube: { url: 'https://www.youtube.com/@GKYCitraGarden' },
   maps: 'https://www.google.com/maps?q=-6.144200,106.714388',
 };
 
