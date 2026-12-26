@@ -72,7 +72,6 @@ table.plain thead th{color:var(--navy)}
 .quick{display:flex;flex-wrap:wrap;gap:4px 24px}
 .track:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .slide-open:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
-.js .slide-open{cursor:zoom-in}
 dialog.message{border:0;border-radius:8px;padding:0;width:min(560px,calc(100% - 32px));max-height:calc(100% - 32px);color:var(--ink)}
 dialog.message::backdrop{background:rgba(10,25,50,.65)}
 .message-body{padding:24px;white-space:pre-line;overflow-wrap:anywhere} .message-body>:first-child{margin-top:0}
@@ -91,3 +90,6 @@ dialog.message::backdrop{background:rgba(10,25,50,.65)}
 .carousel-dots button::before{content:'';position:absolute;inset:9px;border-radius:50%;background:#b8c3d4;transition:background-color .2s,transform .2s}
 .carousel-dots button[aria-current]::before{background:var(--navy);transform:scale(1.2)}
 .carousel-dots button:focus-visible{outline:3px solid var(--gold);outline-offset:0;border-radius:50%}
+.is-loop .slide.is-current .slide-open{cursor:pointer}
+.is-loop .slide.is-before .slide-open{cursor:w-resize}
+.is-loop .slide.is-after .slide-open{cursor:e-resize}

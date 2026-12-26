@@ -76,7 +76,11 @@ const label = (html: string, i: number) => {
     let cur = loop ? n : 0;
     const update = () => {
       cur = nearest();
-      slides.forEach((s, i) => s.classList.toggle('is-current', i === cur));
+      slides.forEach((s, i) => {
+        s.classList.toggle('is-current', i === cur);
+        s.classList.toggle('is-before', i < cur);
+        s.classList.toggle('is-after', i > cur);
+      });
       dots.forEach((d, i) => (i === cur % n ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
     };
     // After a move ends, step back into the middle set so the loop never runs out.
