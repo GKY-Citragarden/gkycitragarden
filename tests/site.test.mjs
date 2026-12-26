@@ -91,3 +91,10 @@ test('the community pages are built, linked and keep their content out of the bu
   assert.ok(pages.get('/media/index.html').includes('href="/media/pernikahan/"'));
   assert.ok(pages.has(fileFor('/tentang/hamba-tuhan/')));
 });
+
+test('home page: highlights carousel with one labelled slide per item', () => {
+  const home = pages.get('/index.html');
+  assert.ok(home.includes('data-carousel'));
+  assert.equal((home.match(/aria-roledescription="slide"/g) ?? []).length, 3);
+  assert.ok(!home.includes('>Pengumuman<'), 'announcements are not listed twice');
+});

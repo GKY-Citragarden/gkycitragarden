@@ -1,1 +1,5 @@
-[{"image":null,"description":"<p>Contoh pengumuman. Ganti dengan data dari gky-api.</p>"}]
+[
+  {"image": "/hero-gereja.jpg", "description": "<p><strong>Contoh sorotan dengan gambar.</strong></p><p>Ganti dengan data dari gky-api.</p>"},
+  {"image": null, "description": "<p><strong>Contoh sorotan tanpa gambar.</strong></p><p>Teks pengumuman muncul di sini.</p>"},
+  {"image": null, "description": "<p><strong>Contoh sorotan ketiga.</strong></p><p>Geser ke kiri atau kanan untuk melihat yang lain.</p>"}
+]

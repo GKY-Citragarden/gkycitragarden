@@ -2,9 +2,10 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Card from '../components/Card.astro';
+import Highlights from '../components/Highlights.astro';
 import { content } from '../lib/content';
 import { SITE, SUNDAY_TIMES } from '../data/site.mjs';
-import { cleanHtml, dateId } from '../lib/clean.mjs';
+import { dateId } from '../lib/clean.mjs';
 
 const { warta, devotional, announcements, sermons } = await content;
 ---
@@ -16,25 +17,32 @@ const { warta, devotional, announcements, sermons } = await content;
 
   <section>
     <div class="wrap">
-      <h2>Minggu ini</h2>
-      <div class="grid">
-        {warta?.pdf_url && <Card title="Warta Jemaat" href={warta.pdf_url} link="Unduh warta (PDF)">Edisi {dateId(warta.date)}</Card>}
-        {devotional && <Card title={`Renungan ${dateId(devotional.reading_date)}`} href="/media/#renungan" link="Baca renungan">{devotional.title}<br /><span class="muted">{devotional.passage}</span></Card>}
-      </div>
-      <p><a class="link" href="/media/warta/">Warta dan jadwal lengkap</a></p>
+      {announcements.length > 0
+        ? (
+          <>
+            <h2>Sorotan</h2>
+            <Highlights items={announcements} />
+            <p class="quick">
+              {warta?.pdf_url && <a class="link" href={warta.pdf_url}>Warta {dateId(warta.date)} (PDF)</a>}
+              {devotional && <a class="link" href="/media/#renungan">Renungan: {devotional.title}</a>}
+              <a class="link" href="/media/warta/">Warta dan jadwal lengkap</a>
+            </p>
+          </>
+        )
+        : (
+          <>
+            <h2>Minggu ini</h2>
+            <div class="grid">
+              {warta?.pdf_url && <Card title="Warta Jemaat" href={warta.pdf_url} link="Unduh warta (PDF)">Edisi {dateId(warta.date)}</Card>}
+              {devotional && <Card title={`Renungan ${dateId(devotional.reading_date)}`} href="/media/#renungan" link="Baca renungan">{devotional.title}<br /><span class="muted">{devotional.passage}</span></Card>}
+            </div>
+            <p><a class="link" href="/media/warta/">Warta dan jadwal lengkap</a></p>
+          </>
+        )}
     </div>
   </section>
 
-  {announcements.length > 0 && (
-    <section class="soft">
-      <div class="wrap">
-        <h2>Pengumuman</h2>
-        {announcements.slice(0, 3).map((a) => <div class="notice" set:html={cleanHtml(a.description)} />)}
-      </div>
-    </section>
-  )}
-
-  <section>
+  <section class="soft">
     <div class="wrap">
       <h2>Khotbah terbaru</h2>
       {sermons.length > 0 && (
@@ -51,7 +59,7 @@ const { warta, devotional, announcements, sermons } = await content;
     </div>
   </section>
 
-  <section class="soft">
+  <section>
     <div class="wrap">
       <h2>Bertumbuh bersama</h2>
       <div class="grid">
