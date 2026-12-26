@@ -103,3 +103,8 @@ test('home page: highlights carousel with one labelled slide per item', () => {
   assert.equal((home.match(/data-dot="/g) ?? []).length, 3, 'one dot per picture');
   assert.ok(!home.includes('data-pause'));
 });
+
+test('home page: banner with a Rekaman Khotbah button to the YouTube channel', () => {
+  const home = pages.get('/index.html');
+  assert.match(home, /class="sermon-banner"[^>]*>\s*<a class="btn gold" href="https:\/\/www\.youtube\.com\/[^"]+">Rekaman Khotbah<\/a>/);
+});

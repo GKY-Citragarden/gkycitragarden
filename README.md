@@ -19,7 +19,7 @@ npm run checklist       # after a build: write docs/church-text-needed.md, the l
 - `src/layouts/`, `src/components/`, `src/styles/global.css`: shared layout and styles. Only a few lines of JavaScript, for the phone menu (it works without them too); no external requests.
 - Text in `[SQUARE CAPITALS]` is church text still to be supplied.
 
-Not yet shown, because gky-api has no public endpoint for them: events, gallery, banners. Sermons come from the church's YouTube channel feed.
+Not yet shown, because gky-api has no public endpoint for them: events, gallery, banners. The home page has a banner button to the church's YouTube channel ("Rekaman Khotbah").
 
 ## Test site on GitHub Pages
 
@@ -31,7 +31,6 @@ The pages are built ahead of time, so new content appears only after a rebuild. 
 
 - on every push to `main`;
 - daily at 00:15 Jakarta time (the new day's renungan);
-- every hour on Sundays and Mondays (UTC), so a new sermon video appears within the hour (GitHub may start scheduled runs a few minutes late);
 - by hand: Actions > Publish site > Run workflow;
 - on request from another system, so that content saved in the gky-api admin appears within minutes:
 
@@ -42,5 +41,3 @@ curl -X POST https://api.github.com/repos/GKY-Citragarden/gkycitragarden/dispatc
 ```
 
 The token is a fine-grained personal access token for this repository with "Contents: read and write" permission (the dispatches endpoint needs it). Keep it only in gky-api's server settings, never in the site or this repository. gky-api does not send this request yet.
-
-The YouTube feed often answers 503 for a while. The build tries it up to six times (alternating between two feed addresses) and, on CI, keeps the last good list in a cache. If YouTube never answers, the build uses that saved list, and after that the list stored in `data/sermons-snapshot.json`. Refresh that file now and then with `npm run snapshot:sermons` and commit it, so the last resort is not weeks old.

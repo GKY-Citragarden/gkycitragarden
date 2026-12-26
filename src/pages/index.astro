@@ -7,7 +7,7 @@ import { content } from '../lib/content';
 import { SITE, SUNDAY_TIMES } from '../data/site.mjs';
 import { dateId } from '../lib/clean.mjs';
 
-const { warta, devotional, announcements, sermons } = await content;
+const { warta, devotional, announcements } = await content;
 // The five newest highlights that have a picture (gky-api lists newest first).
 const highlights = announcements.filter((a) => a.image).slice(0, 5);
 ---
@@ -39,25 +39,11 @@ const highlights = announcements.filter((a) => a.image).slice(0, 5);
     </div>
   </section>
 
-  <section class="soft">
-    <div class="wrap">
-      <h2>Khotbah terbaru</h2>
-      {sermons.length > 0 && (
-        <div class="grid">
-          {sermons.map((s) => (
-            <a class="sermon" href={`https://www.youtube.com/watch?v=${s.id}`}>
-              <img class="thumb" src={`https://i.ytimg.com/vi/${s.id}/mqdefault.jpg`} alt="" width="320" height="180" loading="lazy" />
-              <p><strong>{s.title}</strong><br /><span class="muted">{dateId(s.date)}</span></p>
-            </a>
-          ))}
-        </div>
-      )}
-      {sermons.length === 0 && <p>Video khotbah terbaru ada di kanal YouTube kami.</p>}
-      <p><a class="link" href={SITE.youtube.url}>Semua video di YouTube</a></p>
-    </div>
+  <section class="sermon-banner" aria-label="Khotbah" style="--banner-image: url(/hero-gereja.jpg)">
+    <a class="btn gold" href={SITE.youtube.url}>Rekaman Khotbah</a>
   </section>
 
-  <section>
+  <section class="soft">
     <div class="wrap">
       <h2>Bertumbuh bersama</h2>
       <div class="grid">
