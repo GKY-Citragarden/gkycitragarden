@@ -61,5 +61,11 @@ export const NAV = [
     { label: 'Pembinaan Warga Gereja', path: '/pembinaan/warga-gereja/' },
     { label: 'Perpustakaan dan Kolportase', path: '/pembinaan/perpustakaan/' },
   ] },
+  { label: 'Berita', path: '/berita/', children: [
+    { label: 'Berita Duka', path: '/berita/duka/' },
+    { label: 'Pernikahan', path: '/berita/pernikahan/' },
+    { label: 'Ulang Tahun', path: '/berita/ulang-tahun/' },
+    { label: 'Kelahiran', path: '/berita/kelahiran/' },
+  ] },
   { label: 'Pelayanan', path: '/pelayanan/' },
 ];

@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Card from '../../components/Card.astro';
+---
+<Base title="Berita" description="Berita duka, pernikahan, ulang tahun dan kelahiran di tengah jemaat GKY Citra Garden.">
+  <Hero kicker="GKY Citra Garden" title="Berita" lead="Kabar sukacita dan dukacita di tengah jemaat." />
+  <section>
+    <div class="wrap">
+      <div class="grid">
+        <Card title="Berita Duka" href="/berita/duka/" link="Baca berita duka">Kabar dukacita dan jadwal ibadah penghiburan.</Card>
+        <Card title="Pernikahan" href="/berita/pernikahan/" link="Lihat jadwal">Pemberkatan pernikahan yang akan datang.</Card>
+        <Card title="Ulang Tahun" href="/berita/ulang-tahun/" link="Lihat daftar">Jemaat yang berulang tahun.</Card>
+        <Card title="Kelahiran" href="/berita/kelahiran/" link="Baca kabar">Kelahiran anak di tengah jemaat.</Card>
+      </div>
+    </div>
+  </section>
+</Base>

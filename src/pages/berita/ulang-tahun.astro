@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Notices from '../../components/Notices.astro';
+import { SITE } from '../../data/site.mjs';
+---
+<Base title="Ulang Tahun" description="Jemaat GKY Citra Garden yang berulang tahun.">
+  <Hero kicker="Berita" title="Ulang Tahun" lead="Mari mendoakan dan mengucapkan selamat." />
+  <section>
+    <div class="wrap">
+      <Notices kind="birthdays" empty="Belum ada ulang tahun yang ditampilkan." />
+      <p class="muted">Untuk menambah atau menghapus nama dari daftar ini, hubungi sekretariat: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+  </section>
+</Base>

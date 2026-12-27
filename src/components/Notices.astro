@@ -2,7 +2,7 @@
 // A list that the visitor's browser loads from gky-api when the page opens, so a new notice shows within minutes and an
 // expired one disappears without waiting for the site to be rebuilt.
 import { SITE } from '../data/site.mjs';
-interface Props { kind: 'bereavements' | 'weddings'; empty: string }
+interface Props { kind: 'bereavements' | 'weddings' | 'birthdays' | 'births'; empty: string }
 const { kind, empty } = Astro.props;
 ---
 <div class="notices" data-url={`${SITE.apiBase}/api/public/v1/${kind}?limit=50`} data-kind={kind} data-empty={empty} aria-live="polite">
@@ -24,6 +24,7 @@ const { kind, empty } = Astro.props;
     const view = VIEWS[box.dataset.kind as keyof typeof VIEWS];
     try {
       const res = await fetch(box.dataset.url!, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
+      if (res.status === 404) { state.textContent = 'Halaman ini belum tersedia.'; return; }
       const env = await res.json();
       if (env.status !== 'OK' || !Array.isArray(env.data)) throw new Error('bad answer');
       if (env.data.length === 0) { state.textContent = box.dataset.empty!; return; }

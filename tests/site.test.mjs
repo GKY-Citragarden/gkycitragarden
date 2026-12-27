@@ -82,14 +82,15 @@ test('every page has the church photo banner', () => {
 });
 
 test('the community pages are built, linked and keep their content out of the build', () => {
-  for (const url of ['/media/berita-duka/', '/media/pernikahan/']) {
+  for (const url of ['/berita/duka/', '/berita/pernikahan/', '/berita/ulang-tahun/', '/berita/kelahiran/']) {
     const html = pages.get(fileFor(url));
     assert.ok(html, url);
     assert.ok(html.includes('data-url="https://app.gkycitra.com/api/public/v1/'), `${url} loads its list from gky-api in the browser`);
     assert.ok(html.includes('<noscript>'), url);
   }
-  assert.ok(pages.get('/media/index.html').includes('href="/media/berita-duka/"'));
-  assert.ok(pages.get('/media/index.html').includes('href="/media/pernikahan/"'));
+  const news = NAV.find((n) => n.path === '/berita/');
+  assert.equal(news.children.length, 4);
+  for (const c of news.children) assert.ok(pages.get('/berita/index.html').includes(`href="${c.path}"`), c.path);
   assert.ok(pages.has(fileFor('/tentang/rohaniwan/')));
 });
 

@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Notices from '../../components/Notices.astro';
+import { SITE } from '../../data/site.mjs';
+---
+<Base title="Kelahiran" description="Kabar sukacita kelahiran anak di tengah jemaat GKY Citra Garden.">
+  <Hero kicker="Berita" title="Kelahiran" lead="Bersyukur atas anugerah kehidupan baru." />
+  <section>
+    <div class="wrap">
+      <Notices kind="births" empty="Belum ada berita kelahiran." />
+      <p class="muted">Untuk menyampaikan kabar kelahiran, hubungi sekretariat: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+  </section>
+</Base>
