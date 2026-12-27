@@ -133,7 +133,10 @@ test('Komunitas: each komisi is its own page in the submenu, no Komisi overview 
   for (const k of KOMISI) {
     assert.ok(pages.has(`/komunitas/${k.id}/index.html`), k.id);
     assert.ok(index.includes(`href="/komunitas/${k.id}/"`), `${k.id} is on the Komunitas page`);
-    assert.match(pages.get(`/komunitas/${k.id}/index.html`), new RegExp(`<h1[^>]*>${k.nama}</h1>`));
+    const page = pages.get(`/komunitas/${k.id}/index.html`);
+    assert.match(page, new RegExp(`<h1[^>]*>${k.nama}</h1>`));
+    assert.ok(page.includes(`/api/public/v1/departments/${k.id}`), `${k.id} loads its text from gky-api`);
+    assert.ok(!page.includes('[DESKRIPSI'), `${k.id} has no typed placeholder text`);
   }
 });
 

@@ -110,3 +110,6 @@ dialog.message::backdrop{background:rgba(10,25,50,.65)}
 
 .map{display:block;width:100%;height:380px;border:0;border-radius:6px;margin:16px 0}
 @media (max-width:560px){.map{height:280px}}
+
+.department .schedule{font-weight:700;color:var(--navy)}
+.department .lead-text{font-size:1.1rem;max-width:68ch}

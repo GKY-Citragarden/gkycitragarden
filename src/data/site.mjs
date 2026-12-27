@@ -33,15 +33,15 @@ export const SUNDAY_SCHOOL_ROOM = 'Ruang Serba Guna 1 lantai 1';
 export const SUNDAY_YOUTH_TIMES = '08.00 dan 10.30';
 export const SERVICE_TIMES = [`Kebaktian Umum: Minggu ${SUNDAY_TIMES}`, 'City Park: Minggu 08.30', `Sekolah Minggu: Minggu ${SUNDAY_SCHOOL_TIMES}`, 'Doa Malam: Rabu 19.30'];
 
-// Text taken from the previous gkycitra.com (December 2026). To be checked by the church.
-// One page each, at /komunitas/<id>/ (src/pages/komunitas/[komisi].astro); the menu is built from this list.
+// The six komisi. Only the menu names and the card lines are fixed here; the page text, schedule and banner come from gky-api
+// (/api/public/v1/departments/<id>), loaded in the visitor's browser. The id is the slug set in the admin.
 export const KOMISI = [
-  { id: 'anak', nama: 'Komisi Anak', lead: 'Anak-anak bertumbuh mengenal Tuhan.', isi: ['[DESKRIPSI KOMISI ANAK]'] },
-  { id: 'remaja', nama: 'Komisi Remaja', lead: 'Untuk remaja usia SMP sampai SMA.', jadwal: `Kebaktian remaja: Minggu ${SUNDAY_YOUTH_TIMES}`, isi: ['Untuk remaja usia SMP sampai SMA (12 sampai 17 tahun). Remaja belajar, dilatih dan bertumbuh lewat pelayanan di Kebaktian Remaja, retret, camping, seminar, olahraga dan berbagai kegiatan bersama.'] },
-  { id: 'pemuda', nama: 'Komisi Pemuda', lead: 'Untuk mahasiswa dan pemuda yang belum menikah.', jadwal: 'Setiap Sabtu, 17.00 sampai 19.00', isi: ['Komunitas untuk mahasiswa dan pemuda yang sudah bekerja dan belum menikah. Selain persekutuan rutin, ada retret, kelas pranikah, seminar, pelayanan sosial dan misi, serta olahraga.'] },
-  { id: 'pasutri', nama: 'Komisi Pasutri', lead: 'Bertumbuh bersama sebagai pasangan suami istri.', isi: ['[DESKRIPSI KOMISI PASUTRI]'] },
-  { id: 'wanita', nama: 'Komisi Wanita', lead: 'Persekutuan para ibu dan wanita.', jadwal: 'Setiap Jumat, 10.30 sampai 12.00, Ruang Serbaguna lantai 1', isi: ['Memperlengkapi para ibu dan wanita agar menjadi teladan di keluarga, gereja dan lingkungannya, lewat persekutuan dengan tema yang praktis dan berguna. Ada juga Paduan Suara Sharon.'] },
-  { id: 'kaleb', nama: 'Komisi Kaleb', lead: 'Pembinaan jemaat lanjut usia.', jadwal: 'Setiap Kamis, 10.30, Ruang Serbaguna lantai 1 (bahasa Mandarin)', isi: ['Membina iman jemaat lanjut usia (55 tahun ke atas) agar hidup penuh sukacita dan tetap melayani. Ada senam khusus dan Paduan Suara Kaleb.'] },
+  { id: 'anak', nama: 'Komisi Anak', lead: 'Anak-anak bertumbuh mengenal Tuhan.' },
+  { id: 'remaja', nama: 'Komisi Remaja', lead: 'Untuk remaja usia SMP sampai SMA.' },
+  { id: 'pemuda', nama: 'Komisi Pemuda', lead: 'Untuk mahasiswa dan pemuda yang belum menikah.' },
+  { id: 'pasutri', nama: 'Komisi Pasutri', lead: 'Bertumbuh bersama sebagai pasangan suami istri.' },
+  { id: 'wanita', nama: 'Komisi Wanita', lead: 'Persekutuan para ibu dan wanita.' },
+  { id: 'kaleb', nama: 'Komisi Kaleb', lead: 'Pembinaan jemaat lanjut usia.' },
 ];
 
 export const NAV = [

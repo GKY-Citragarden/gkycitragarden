@@ -1,0 +1,41 @@
+---
+// One komisi page. The text comes from gky-api and is loaded in the visitor's browser, so a change in the admin shows
+// within about 5 minutes without a rebuild. Nothing about the komisi is typed in the site.
+import { SITE } from '../data/site.mjs';
+interface Props { slug: string }
+const { slug } = Astro.props;
+---
+<div class="department" data-url={`${SITE.apiBase}/api/public/v1/departments/${slug}`} aria-live="polite">
+  <p class="muted js-only" data-state>Memuat…</p>
+  <noscript><p>Aktifkan JavaScript untuk melihat halaman ini, atau hubungi sekretariat: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p></noscript>
+</div>
+<script>
+  import { cleanHtml } from '../lib/clean-browser.mjs';
+  import { safeUrl } from '../lib/notices.mjs';
+
+  document.querySelectorAll<HTMLElement>('.department').forEach(async (box) => {
+    const state = box.querySelector<HTMLElement>('[data-state]')!;
+    try {
+      const res = await fetch(box.dataset.url!, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
+      if (res.status === 404) { state.textContent = 'Halaman ini belum tersedia.'; return; }
+      const env = await res.json();
+      if (env.status !== 'OK' || !env.data) throw new Error('bad answer');
+      const d = env.data;
+      state.remove();
+      const banner = safeUrl(d.banner_url);
+      if (banner) document.querySelector<HTMLElement>('.hero-photo')?.style.setProperty('--hero-image', `url("${banner}")`);
+      const add = (tag: string, text: string) => { const e = document.createElement(tag); e.textContent = text; box.append(e); return e; };
+      if (typeof d.schedule === 'string' && d.schedule.trim()) add('p', d.schedule.trim()).className = 'schedule';
+      // A summary that only repeats the title ("Komisi Anak", "Pasutri") adds nothing, so it is left out.
+      const plain = (v: unknown) => String(v ?? '').toLowerCase().replace(/^komisi\s+/, '').trim();
+      if (typeof d.summary === 'string' && d.summary.trim() && plain(d.summary) !== plain(d.name)) add('p', d.summary.trim()).className = 'lead-text';
+      const body = document.createElement('div');
+      body.className = 'prose';
+      body.append(cleanHtml(d.description_html));
+      if (body.childNodes.length) box.append(body);
+      if (!box.children.length) add('p', 'Informasi komisi ini segera tersedia.').className = 'muted';
+    } catch {
+      state.textContent = 'Halaman belum dapat dimuat. Silakan coba lagi nanti atau hubungi sekretariat.';
+    }
+  });
+</script>

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
+import Department from '../../components/Department.astro';
 import { KOMISI } from '../../data/site.mjs';
 
 export function getStaticPaths() {
@@ -11,9 +12,8 @@ const { k } = Astro.props;
 <Base title={k.nama} description={`${k.nama} di GKY Citra Garden. ${k.lead}`}>
   <Hero kicker="Komunitas" title={k.nama} lead={k.lead} />
   <section>
-    <div class="wrap prose">
-      {k.jadwal && <p><strong>{k.jadwal}</strong></p>}
-      {k.isi.map((p) => <p>{p}</p>)}
+    <div class="wrap">
+      <Department slug={k.id} />
       <p><a class="link" href="/komunitas/">Semua komisi</a></p>
     </div>
   </section>
