@@ -4,7 +4,7 @@ import Hero from '../../components/Hero.astro';
 import Notices from '../../components/Notices.astro';
 import { SITE } from '../../data/site.mjs';
 ---
-<Base title="Ulang Tahun" description="Jemaat GKY Citra Garden yang berulang tahun hari ini dan bulan ini.">
+<Base title="Ulang Tahun" description="Jemaat GKY Citra Garden yang berulang tahun hari ini.">
   <Hero kicker="Berita" title="Ulang Tahun" lead="Mari mendoakan dan mengucapkan selamat." />
   <section>
     <div class="wrap">
@@ -14,8 +14,6 @@ import { SITE } from '../../data/site.mjs';
   </section>
   <section class="soft">
     <div class="wrap">
-      <h2>Bulan ini</h2>
-      <Notices kind="birthdays" query="month={month}" empty="Belum ada ulang tahun bulan ini." limit={100} />
       <p class="muted">Untuk meminta nama Anda tidak ditampilkan, hubungi sekretariat: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
     </div>
   </section>
