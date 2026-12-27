@@ -54,18 +54,18 @@ export const NAV = [
     { label: 'Sekretariat', path: '/tentang/sekretariat/' },
     { label: 'Tanya Jawab (FAQ)', path: '/tentang/faq/' },
   ] },
+  { label: 'Berita', path: '/berita/', children: [
+    { label: 'Berita Duka', path: '/berita/duka/' },
+    { label: 'Pernikahan', path: '/berita/pernikahan/' },
+    { label: 'Ulang Tahun', path: '/berita/ulang-tahun/' },
+    { label: 'Kelahiran', path: '/berita/kelahiran/' },
+  ] },
   { label: 'Ibadah', path: '/ibadah/' },
   { label: 'Komunitas', path: '/komunitas/', children: KOMISI.map((k) => ({ label: k.nama, path: `/komunitas/${k.id}/` })) },
   { label: 'Pembinaan', path: '/pembinaan/', children: [
     { label: 'Perwilayahan dan KeHati', path: '/pembinaan/perwilayahan/' },
     { label: 'Pembinaan Warga Gereja', path: '/pembinaan/warga-gereja/' },
     { label: 'Perpustakaan dan Kolportase', path: '/pembinaan/perpustakaan/' },
-  ] },
-  { label: 'Berita', path: '/berita/', children: [
-    { label: 'Berita Duka', path: '/berita/duka/' },
-    { label: 'Pernikahan', path: '/berita/pernikahan/' },
-    { label: 'Ulang Tahun', path: '/berita/ulang-tahun/' },
-    { label: 'Kelahiran', path: '/berita/kelahiran/' },
   ] },
   { label: 'Pelayanan', path: '/pelayanan/' },
 ];
