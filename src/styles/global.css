@@ -113,3 +113,8 @@ dialog.message::backdrop{background:rgba(10,25,50,.65)}
 
 .department .schedule{font-weight:700;color:var(--navy)}
 .department .lead-text{font-size:1.1rem;max-width:68ch}
+
+.notices[data-kind="birthdays"]{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.notices[data-kind="birthdays"] .notice{margin:0;padding:8px 14px}
+.notices[data-kind="birthdays"] .notice h3{font-size:1rem;margin:0}
+.notices[data-kind="birthdays"] [data-state]{grid-column:1/-1}

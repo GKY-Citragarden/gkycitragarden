@@ -49,19 +49,15 @@ export function weddingView(w) {
   return { title: `${text(w.groom_name)} dan ${text(w.bride_name)}`, lines, notes: text(w.notes), photo: null, alt: '' };
 }
 
-// Proposed fields, not in gky-api yet (see docs/PLAN_WEBSITE.md section 7.4b): {name, birthday: 'MM-DD' or a date} and
-// {child_name, father_name, mother_name, born_on, notes}. Until the endpoints exist the pages say "belum tersedia".
-const dayMonth = (v) => {
-  const m = /^(?:\d{4}-)?(\d{2})-(\d{2})/.exec(String(v ?? ''));
-  if (!m) return '';
-  return new Date(Date.UTC(2000, Number(m[1]) - 1, Number(m[2]))).toLocaleDateString('id-ID', { timeZone: 'UTC', day: 'numeric', month: 'long' });
+// birthdays: {name, month, day}, nothing else (no year or age). births: {baby_name, born_on, father_name, mother_name, notes, photo_url}.
+const dayMonth = (month, day) => {
+  if (!Number.isInteger(month) || !Number.isInteger(day) || month < 1 || month > 12 || day < 1 || day > 31) return '';
+  return new Date(Date.UTC(2000, month - 1, day)).toLocaleDateString('id-ID', { timeZone: 'UTC', day: 'numeric', month: 'long' });
 };
 
 export function birthdayView(b) {
-  const lines = [];
-  const when = dayMonth(b.birthday);
-  if (when) lines.push(`Berulang tahun: ${when}`);
-  return { title: text(b.name), lines, notes: text(b.notes), photo: null, alt: '' };
+  const when = dayMonth(b.month, b.day);
+  return { title: text(b.name), lines: when ? [`Berulang tahun: ${when}`] : [], notes: '', photo: null, alt: '' };
 }
 
 export function birthView(b) {
@@ -69,7 +65,8 @@ export function birthView(b) {
   if (b.born_on) lines.push(`Lahir: ${formatDate(b.born_on)}`);
   const parents = [text(b.father_name), text(b.mother_name)].filter(Boolean).join(' dan ');
   if (parents) lines.push(`Orang tua: ${parents}`);
-  return { title: text(b.child_name), lines, notes: text(b.notes), photo: null, alt: '' };
+  const name = text(b.baby_name);
+  return { title: name, lines, notes: text(b.notes), photo: safeUrl(b.photo_url), alt: `Foto ${name}` };
 }
 
 export const VIEWS = { bereavements: bereavementView, weddings: weddingView, birthdays: birthdayView, births: birthView };
